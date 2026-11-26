@@ -8,60 +8,66 @@
 			title: 'Merge PDF',
 			desc: 'Gabungkan beberapa PDF.',
 			href: '/merge',
-			soon: false
+			soon: false,
+			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H2v6"/><path d="M2 3l6 6"/><path d="M16 3h6v6"/><path d="M22 3l-6 6"/><path d="M8 21H2v-6"/><path d="M2 21l6-6"/><path d="M16 21h6v-6"/><path d="M22 21l-6-6"/></svg>`
 		},
 		{
 			id: 'split',
 			title: 'Split PDF',
 			desc: 'Pisahkan halaman PDF.',
 			href: '/split',
-			soon: false
+			soon: false,
+			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="16" r="3"/><circle cx="6" cy="16" r="3"/><circle cx="12" cy="8" r="3"/><path d="M18 13v-1a4 4 0 0 0-4-4h-1"/><path d="M6 13v-1a4 4 0 0 1 4-4h1"/></svg>`
 		},
 		{
 			id: 'rotate',
 			title: 'Rotate PDF',
 			desc: 'Putar halaman PDF.',
 			href: '/rotate',
-			soon: false
+			soon: false,
+			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38"/></svg>`
 		},
 		{
 			id: 'delete',
 			title: 'Hapus Halaman',
 			desc: 'Buang halaman yang tidak perlu.',
 			href: '/delete',
-			soon: false
+			soon: false,
+			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>`
 		},
 		{
 			id: 'img-to-pdf',
 			title: 'Gambar ke PDF',
 			desc: 'Ubah JPG/PNG jadi PDF.',
 			href: '/img-to-pdf',
-			soon: false
+			soon: false,
+			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`
 		},
 		{
 			id: 'pdf-to-img',
 			title: 'PDF ke Gambar',
 			desc: 'Ekspor halaman jadi gambar.',
 			href: '/pdf-to-img',
-			soon: true
+			soon: true,
+			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>`
 		}
 	] as const;
 
 	const ethics = [
 		{
-			icon: '⬆️',
 			title: 'Tanpa upload',
-			desc: 'File diproses langsung di browser.'
+			desc: 'File diproses langsung di browser.',
+			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/><line x1="2" y1="2" x2="22" y2="22" stroke-width="2"/></svg>`
 		},
 		{
-			icon: '👤',
 			title: 'Tanpa akun',
-			desc: 'Langsung pakai tanpa login.'
+			desc: 'Langsung pakai tanpa login.',
+			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`
 		},
 		{
-			icon: '📶',
 			title: 'Bisa offline',
-			desc: 'Tetap jalan tanpa internet.'
+			desc: 'Tetap jalan tanpa internet.',
+			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`
 		}
 	];
 </script>
@@ -175,9 +181,8 @@
 			<!-- Icon badge -->
 			<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-icon-bg">
 				<!-- placeholder icon - nanti diganti XVG per tool -->
-				<span class="text-sm font-bold text-brand-500">
-					{tool.id[0].toUpperCase()}
-				</span>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+				{@html tool.icon}
 			</div>
 
 			<!-- Text -->
@@ -223,10 +228,9 @@
 		{#each ethics as point (point.title)}
 			<div class="flex items-center gap-3.5">
 				<!-- Icon bedge bulat -->
-				<div
-					class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-icon-bg text-lg"
-				>
-					{point.icon}
+				<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-icon-bg">
+					<!-- eslint-disable-next-line svelte/no-at-html-tags, svelte/no-at-html-tags -->
+					{@html point.icon}
 				</div>
 				<div class="flex flex-col gap-0.5">
 					<span class="text-sm font-semibold text-heading">{point.title}</span>
@@ -241,7 +245,7 @@
 		href={resolve('/about')}
 		class="flex w-full items-center justify-center rounded-lg border border-border-soft bg-white px-5 py-3 text-sm font-medium text-heading transition-colors hover:bg-gray-50"
 	>
-		Ungkap rahasia kekuatannya ->
+		Ungkap rahasia kekuatannya →
 	</a>
 </section>
 
