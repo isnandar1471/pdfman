@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@source '../../node_modules/flowbite-svelte-icons/dist';
+
 @theme {
 	/* Fonts */
 	--font-sans: 'Inter', sans-serif;
