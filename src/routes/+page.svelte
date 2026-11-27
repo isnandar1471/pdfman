@@ -13,7 +13,7 @@
 			title: 'Merge PDF',
 			desc: 'Gabungkan beberapa PDF.',
 			href: '/merge',
-			soon: false,
+			soon: true,
 			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H2v6"/><path d="M2 3l6 6"/><path d="M16 3h6v6"/><path d="M22 3l-6 6"/><path d="M8 21H2v-6"/><path d="M2 21l6-6"/><path d="M16 21h6v-6"/><path d="M22 21l-6-6"/></svg>`
 		},
 		{
@@ -21,7 +21,7 @@
 			title: 'Split PDF',
 			desc: 'Pisahkan halaman PDF.',
 			href: '/split',
-			soon: false,
+			soon: true,
 			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="16" r="3"/><circle cx="6" cy="16" r="3"/><circle cx="12" cy="8" r="3"/><path d="M18 13v-1a4 4 0 0 0-4-4h-1"/><path d="M6 13v-1a4 4 0 0 1 4-4h1"/></svg>`
 		},
 		{
@@ -29,7 +29,7 @@
 			title: 'Rotate PDF',
 			desc: 'Putar halaman PDF.',
 			href: '/rotate',
-			soon: false,
+			soon: true,
 			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38"/></svg>`
 		},
 		{
@@ -37,7 +37,7 @@
 			title: 'Hapus Halaman',
 			desc: 'Buang halaman yang tidak perlu.',
 			href: '/delete',
-			soon: false,
+			soon: true,
 			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>`
 		},
 		{
@@ -45,7 +45,7 @@
 			title: 'Gambar ke PDF',
 			desc: 'Ubah JPG/PNG jadi PDF.',
 			href: '/img-to-pdf',
-			soon: false,
+			soon: true,
 			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`
 		},
 		{
