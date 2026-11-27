@@ -18,6 +18,7 @@
 	} from 'flowbite-svelte-icons';
 	import { resolve } from '$app/paths';
 	import { fade, fly } from 'svelte/transition';
+	import Logo from '#lib/components/Logo.svelte';
 
 	// State
 	let drawerOpen = $state(false);
@@ -117,14 +118,7 @@
 		<!-- Drawer header -->
 		<div class="flex items-center justify-between border-b border-border px-5 py-3">
 			<div class="flex items-center gap-2">
-				<svg width="20" height="20" viewBox="0 0 29 29" fill="none">
-					<path
-						d="M14.5 2L4 7.5V15C4 20.5 8.7 25.6 14.5 27C20.3 25.6 25 20.5 25 15V7.5L14.5 2Z"
-						fill="#4337CA"
-					/>
-					<rect x="10" y="10" width="9.5" height="11.5" rx="1" fill="#FBBD24" />
-					<rect x="16.5" y="10" width="3" height="3" fill="#4337CA" />
-				</svg>
+				<Logo size={20} />
 				<span
 					class="text-sm font-semibold text-heading"
 					style="font-family: 'Plus Jakarta Sans', sans-serif;"
@@ -220,15 +214,7 @@
 	<!-- Logo -->
 	<div class="flex items-center gap-2">
 		<!-- Emblem kecil -->
-		<!-- TODO: ganti pakai file -->
-		<svg width="29" height="29" viewBox="0 0 29 29" fill="none">
-			<path
-				d="M14.5 2L4 7.5V15C4 20.5 8.7 25.6 14.5 27C20.3 25.6 25 20.5 25 15V7.5L14.5 2Z"
-				fill="#4337CA"
-			/>
-			<rect x="10" y="10" width="9.5" height="11.5" rx="1" fill="#FBBD24" />
-			<rect x="16.5" y="10" width="3" height="3" fill="#4337CA" />
-		</svg>
+		<Logo size={29} />
 		<span
 			class="text-[17px] font-bold text-heading"
 			style="font-family: 'Plus Jakarta Sans', sans-serif;"
@@ -260,12 +246,7 @@
 <!-- Hero -->
 <section class="flex flex-col items-center gap-4 bg-surface px-5 pt-12 pb-10 text-center">
 	<!-- Emblem besar -->
-	<!-- TODO: ganti pakai file -->
-	<svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-		<path d="M28 4L8 14V28C8 39 17 48.8 28 52C39 48.8 48 39 48 28V14L28 4Z" fill="#4337CA" />
-		<rect x="19" y="20" width="18" height="22" rx="2" fill="#FBBD24" />
-		<rect x="31" y="20" width="6" height="6" fill="#4337CA" />
-	</svg>
+	<Logo size={56} label="PDFman" />
 
 	<!-- Badge -->
 	<div
@@ -364,14 +345,7 @@
 <!-- Footer -->
 <footer class="border-t border-border px-5 py-8">
 	<div class="mb-2 flex items-center gap-2">
-		<svg width="20" height="20" viewBox="0 0 29 29" fill="none">
-			<path
-				d="M14.5 2L4 7.5V15C4 20.5 8.7 25.6 14.5 27C20.3 25.6 25 20.5 25 15V7.5L14.5 2Z"
-				fill="#4337CA"
-			/>
-			<rect x="9" y="9" width="9" height="11" rx="1" fill="#FBBD24" />
-			<rect x="15" y="9" width="3" height="3" fill="#4337CA" />
-		</svg>
+		<Logo size={20} />
 		<span
 			class="text-sm font-bold text-heading"
 			style="font-family: 'Plus Jakarta Sans', sans-serif;"
