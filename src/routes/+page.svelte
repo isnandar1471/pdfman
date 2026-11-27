@@ -1,5 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { fade, fly } from 'svelte/transition';
+
+	// State
+	let drawerOpen = $state(false);
+	let toolsExpanded = $state(true); // accordion Tools di drawer
 
 	// Data tools - nanti bisa dipindah ke file terpisah
 	const tools = [
@@ -76,6 +81,144 @@
 	<title>PDFman - Pahlawan untuk setiap PDF-mu</title>
 </svelte:head>
 
+<!-- Drawer overlay + panel -->
+{#if drawerOpen}
+	<!-- Overlay gelap - klik untuk tutup -->
+	<!-- svelte-ignore a11y_click_events_have_key_events -->
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<div
+		class="fixed inset-0 z-40 bg-black/30"
+		transition:fade={{ duration: 200 }}
+		onclick={() => (drawerOpen = false)}
+	></div>
+
+	<!-- Panel drawer -->
+	<div
+		class="fixed top-0 right-0 z-50 flex h-full w-72 flex-col bg-white shadow-xl"
+		transition:fly={{ x: 300, duration: 250, opacity: 1 }}
+	>
+		<!-- Drawer header -->
+		<div class="flex items-center justify-between border-b border-border px-5 py-3">
+			<div class="flex items-center gap-2">
+				<svg width="20" height="20" viewBox="0 0 29 29" fill="none">
+					<path
+						d="M14.5 2L4 7.5V15C4 20.5 8.7 25.6 14.5 27C20.3 25.6 25 20.5 25 15V7.5L14.5 2Z"
+						fill="#4337CA"
+					/>
+					<rect x="10" y="10" width="9.5" height="11.5" rx="1" fill="#FBBD24" />
+					<rect x="16.5" y="10" width="3" height="3" fill="#4337CA" />
+				</svg>
+				<span
+					class="text-sm font-semibold text-heading"
+					style="font-family: 'Plus Jakarta Sans', sans-serif;"
+				>
+					PDFman
+				</span>
+			</div>
+			<button
+				class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-100"
+				aria-label="Tutup menu"
+				onclick={() => (drawerOpen = false)}
+			>
+				<svg
+					width="18"
+					height="18"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="#0f1729"
+					stroke-width="2"
+					stroke-linecap="round"
+				>
+					<line x1="18" y1="6" x2="6" y2="18" />
+					<line x1="6" y1="6" x2="18" y2="18" />
+				</svg>
+			</button>
+		</div>
+
+		<!-- Drawer body -->
+		<nav class="flex flex-1 flex-col overflow-y-auto px-4 py-2">
+			<!-- Accordion Tools -->
+			<button
+				class="flex w-full items-center justify-between px-2 py-3 text-sm font-semibold text-heading"
+				onclick={() => (toolsExpanded = !toolsExpanded)}
+			>
+				Tools
+				<svg
+					width="16"
+					height="16"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="#64748b"
+					stroke-width="2"
+					stroke-linecap="round"
+					class="transition-transform duration-200"
+					style="transform: rotate({toolsExpanded ? 180 : 0}deg)"
+				>
+					<polyline points="6 9 12 15 18 9" />
+				</svg>
+			</button>
+
+			{#if toolsExpanded}
+				<div class="mb-1 flex flex-col">
+					{#each tools as tool (tool.id)}
+						<a
+							href={resolve(tool.href)}
+							class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-body hover:bg-surface hover:text-heading"
+							onclick={() => (drawerOpen = false)}
+						>
+							<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+							{@html tool.icon}
+							{tool.title}
+							{#if tool.soon}
+								<span
+									class=" ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700"
+								>
+									Segera
+								</span>
+							{/if}
+						</a>
+					{/each}
+				</div>
+			{/if}
+
+			<!-- Link lainnya -->
+			<a
+				href={resolve('/how-it-works')}
+				class="flex items-center px-2 py-3 text-sm font-semibold text-heading hover:text-brand-500"
+				onclick={() => (drawerOpen = false)}
+			>
+				Cara Kerja
+			</a>
+			<a
+				href={resolve('/about')}
+				class="flex items-center px-2 py-3 text-sm font-semibold text-heading hover:text-brand-500"
+				onclick={() => (drawerOpen = false)}
+			>
+				About
+			</a>
+
+			<!-- Divider -->
+			<div class="my-2 border-t border-border"></div>
+
+			<!-- Dark mode toggle -->
+			<div class="flex items-center justify-between px-2 py-3">
+				<span class="text-sm font-semibold text-heading">Mode gelap</span>
+				<!-- Toggle switch (placeholder, fungsional nanti) -->
+				<button
+					class="relative h-6 w-11 rounded-full bg-gray-200 transition-colors"
+					role="switch"
+					aria-checked="false"
+					aria-label="Toggle dark mode"
+				>
+					<span
+						class="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"
+					></span>
+				</button>
+			</div>
+		</nav>
+	</div>
+{/if}
+
 <!-- Navbar -->
 <header class="flex items-center justify-between border-b border-border bg-white px-5 py-3">
 	<!-- Logo -->
@@ -108,7 +251,11 @@
 			🌙
 		</button>
 		<!-- Hamburger -->
-		<button class="flex h-8 w-8 items-center justify-center" aria-label="Open menu">
+		<button
+			class="flex h-8 w-8 items-center justify-center"
+			aria-label="Open menu"
+			onclick={() => (drawerOpen = true)}
+		>
 			<!-- TODO: ganti pakai package icon -->
 			<svg
 				width="24"
