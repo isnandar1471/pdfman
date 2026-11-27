@@ -1,4 +1,21 @@
 <script lang="ts">
+	import {
+		ExpandOutline,
+		ShareNodesOutline,
+		RefreshOutline,
+		TrashBinOutline,
+		ImageOutline,
+		FileCirclePlusOutline,
+		BanOutline,
+		UserRemoveOutline,
+		LinkBreakOutline,
+		CloseOutline,
+		ChevronDownOutline,
+		BarsOutline,
+		ShieldCheckOutline,
+		ChevronRightOutline,
+		MoonOutline
+	} from 'flowbite-svelte-icons';
 	import { resolve } from '$app/paths';
 	import { fade, fly } from 'svelte/transition';
 
@@ -14,7 +31,7 @@
 			desc: 'Gabungkan beberapa PDF.',
 			href: '/merge',
 			soon: true,
-			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H2v6"/><path d="M2 3l6 6"/><path d="M16 3h6v6"/><path d="M22 3l-6 6"/><path d="M8 21H2v-6"/><path d="M2 21l6-6"/><path d="M16 21h6v-6"/><path d="M22 21l-6-6"/></svg>`
+			icon: ExpandOutline
 		},
 		{
 			id: 'split',
@@ -22,7 +39,7 @@
 			desc: 'Pisahkan halaman PDF.',
 			href: '/split',
 			soon: true,
-			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="16" r="3"/><circle cx="6" cy="16" r="3"/><circle cx="12" cy="8" r="3"/><path d="M18 13v-1a4 4 0 0 0-4-4h-1"/><path d="M6 13v-1a4 4 0 0 1 4-4h1"/></svg>`
+			icon: ShareNodesOutline
 		},
 		{
 			id: 'rotate',
@@ -30,7 +47,7 @@
 			desc: 'Putar halaman PDF.',
 			href: '/rotate',
 			soon: true,
-			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38"/></svg>`
+			icon: RefreshOutline
 		},
 		{
 			id: 'delete',
@@ -38,7 +55,7 @@
 			desc: 'Buang halaman yang tidak perlu.',
 			href: '/delete',
 			soon: true,
-			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>`
+			icon: TrashBinOutline
 		},
 		{
 			id: 'img-to-pdf',
@@ -46,7 +63,7 @@
 			desc: 'Ubah JPG/PNG jadi PDF.',
 			href: '/img-to-pdf',
 			soon: true,
-			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`
+			icon: ImageOutline
 		},
 		{
 			id: 'pdf-to-img',
@@ -54,7 +71,7 @@
 			desc: 'Ekspor halaman jadi gambar.',
 			href: '/pdf-to-img',
 			soon: true,
-			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>`
+			icon: FileCirclePlusOutline
 		}
 	] as const;
 
@@ -62,17 +79,17 @@
 		{
 			title: 'Tanpa upload',
 			desc: 'File diproses langsung di browser.',
-			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/><line x1="2" y1="2" x2="22" y2="22" stroke-width="2"/></svg>`
+			icon: BanOutline
 		},
 		{
 			title: 'Tanpa akun',
 			desc: 'Langsung pakai tanpa login.',
-			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`
+			icon: UserRemoveOutline
 		},
 		{
 			title: 'Bisa offline',
 			desc: 'Tetap jalan tanpa internet.',
-			icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4337CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`
+			icon: LinkBreakOutline
 		}
 	];
 </script>
@@ -120,18 +137,7 @@
 				aria-label="Tutup menu"
 				onclick={() => (drawerOpen = false)}
 			>
-				<svg
-					width="18"
-					height="18"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="#0f1729"
-					stroke-width="2"
-					stroke-linecap="round"
-				>
-					<line x1="18" y1="6" x2="6" y2="18" />
-					<line x1="6" y1="6" x2="18" y2="18" />
-				</svg>
+				<CloseOutline width={18} height={18} class="text-heading" />
 			</button>
 		</div>
 
@@ -143,19 +149,10 @@
 				onclick={() => (toolsExpanded = !toolsExpanded)}
 			>
 				Tools
-				<svg
-					width="16"
-					height="16"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="#64748b"
-					stroke-width="2"
-					stroke-linecap="round"
-					class="transition-transform duration-200"
+				<ChevronDownOutline
+					class="text-body transition-transform duration-200"
 					style="transform: rotate({toolsExpanded ? 180 : 0}deg)"
-				>
-					<polyline points="6 9 12 15 18 9" />
-				</svg>
+				/>
 			</button>
 
 			{#if toolsExpanded}
@@ -166,8 +163,7 @@
 							class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-body hover:bg-surface hover:text-heading"
 							onclick={() => (drawerOpen = false)}
 						>
-							<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-							{@html tool.icon}
+							<tool.icon size="md" class="text-brand-500" />
 							{tool.title}
 							{#if tool.soon}
 								<span
@@ -248,7 +244,7 @@
 			class="flex h-8 w-8 items-center justify-center rounded-full border border-border"
 			aria-label="Toggle dark mode"
 		>
-			🌙
+			<MoonOutline width={18} height={18} class="text-heading" />
 		</button>
 		<!-- Hamburger -->
 		<button
@@ -256,20 +252,7 @@
 			aria-label="Open menu"
 			onclick={() => (drawerOpen = true)}
 		>
-			<!-- TODO: ganti pakai package icon -->
-			<svg
-				width="24"
-				height="24"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="#0f1729"
-				stroke-width="2"
-				stroke-linecap="round"
-			>
-				<line x1="3" y1="6" x2="21" y2="6" />
-				<line x1="3" y1="12" x2="21" y2="12" />
-				<line x1="3" y1="18" x2="21" y2="18" />
-			</svg>
+			<BarsOutline width={24} height={24} class="text-heading " />
 		</button>
 	</div>
 </header>
@@ -288,10 +271,7 @@
 	<div
 		class="flex items-center gap-1.5 rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-3 py-1.5"
 	>
-		<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2">
-			<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-			<polyline points="9 12 11 14 15 10" />
-		</svg>
+		<ShieldCheckOutline width={14} height={14} class="text-[#047857]" />
 		<span class="text-xs font-medium text-[#047857]">Diproses lokal di perangkatmu</span>
 	</div>
 
@@ -327,9 +307,7 @@
 		>
 			<!-- Icon badge -->
 			<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-icon-bg">
-				<!-- placeholder icon - nanti diganti XVG per tool -->
-				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				{@html tool.icon}
+				<tool.icon size="md" class="text-brand-500" />
 			</div>
 
 			<!-- Text -->
@@ -348,19 +326,7 @@
 			</div>
 
 			<!-- Chevron -->
-			<!-- TODO: ganti pakai package icon -->
-			<svg
-				width="18"
-				height="18"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="#94a3b8"
-				stroke-width="2"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			>
-				<polyline points="9 18 15 12 9 6" />
-			</svg>
+			<ChevronRightOutline width={18} height={18} class="text-muted" />
 		</a>
 	{/each}
 </section>
@@ -376,8 +342,7 @@
 			<div class="flex items-center gap-3.5">
 				<!-- Icon bedge bulat -->
 				<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-icon-bg">
-					<!-- eslint-disable-next-line svelte/no-at-html-tags, svelte/no-at-html-tags -->
-					{@html point.icon}
+					<point.icon size="md" class="text-brand-500" />
 				</div>
 				<div class="flex flex-col gap-0.5">
 					<span class="text-sm font-semibold text-heading">{point.title}</span>
