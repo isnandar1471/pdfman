@@ -3,7 +3,7 @@
 	import Logo from './Logo.svelte';
 </script>
 
-<footer class="border-t border-border px-5 py-8">
+<footer class="border-t border-border bg-surface px-5 py-8">
 	<div class="mb-2 flex items-center gap-2">
 		<Logo size={20} />
 		<span class=" font-display text-sm font-bold text-heading">PDFman</span>
