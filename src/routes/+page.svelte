@@ -1,80 +1,16 @@
 <script lang="ts">
 	import {
-		ExpandOutline,
-		ShareNodesOutline,
-		RefreshOutline,
-		TrashBinOutline,
-		ImageOutline,
-		FileCirclePlusOutline,
 		BanOutline,
 		UserRemoveOutline,
 		LinkBreakOutline,
-		CloseOutline,
-		ChevronDownOutline,
-		BarsOutline,
 		ShieldCheckOutline,
-		ChevronRightOutline,
-		MoonOutline
+		ChevronRightOutline
 	} from 'flowbite-svelte-icons';
 	import { resolve } from '$app/paths';
-	import { fade, fly } from 'svelte/transition';
 	import Logo from '#lib/components/Logo.svelte';
-
-	// State
-	let drawerOpen = $state(false);
-	let toolsExpanded = $state(true); // accordion Tools di drawer
-
-	// Data tools - nanti bisa dipindah ke file terpisah
-	const tools = [
-		{
-			id: 'merge',
-			title: 'Merge PDF',
-			desc: 'Gabungkan beberapa PDF.',
-			href: '/merge',
-			soon: true,
-			icon: ExpandOutline
-		},
-		{
-			id: 'split',
-			title: 'Split PDF',
-			desc: 'Pisahkan halaman PDF.',
-			href: '/split',
-			soon: true,
-			icon: ShareNodesOutline
-		},
-		{
-			id: 'rotate',
-			title: 'Rotate PDF',
-			desc: 'Putar halaman PDF.',
-			href: '/rotate',
-			soon: true,
-			icon: RefreshOutline
-		},
-		{
-			id: 'delete',
-			title: 'Hapus Halaman',
-			desc: 'Buang halaman yang tidak perlu.',
-			href: '/delete',
-			soon: true,
-			icon: TrashBinOutline
-		},
-		{
-			id: 'img-to-pdf',
-			title: 'Gambar ke PDF',
-			desc: 'Ubah JPG/PNG jadi PDF.',
-			href: '/img-to-pdf',
-			soon: true,
-			icon: ImageOutline
-		},
-		{
-			id: 'pdf-to-img',
-			title: 'PDF ke Gambar',
-			desc: 'Ekspor halaman jadi gambar.',
-			href: '/pdf-to-img',
-			soon: true,
-			icon: FileCirclePlusOutline
-		}
-	] as const;
+	import AppHeader from '#lib/components/AppHeader.svelte';
+	import AppFooter from '#lib/components/AppFooter.svelte';
+	import { tools } from '#lib/data/tools.ts';
 
 	const ethics = [
 		{
@@ -99,149 +35,7 @@
 	<title>PDFman - Pahlawan untuk setiap PDF-mu</title>
 </svelte:head>
 
-<!-- Drawer overlay + panel -->
-{#if drawerOpen}
-	<!-- Overlay gelap - klik untuk tutup -->
-	<!-- svelte-ignore a11y_click_events_have_key_events -->
-	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div
-		class="fixed inset-0 z-40 bg-black/30"
-		transition:fade={{ duration: 200 }}
-		onclick={() => (drawerOpen = false)}
-	></div>
-
-	<!-- Panel drawer -->
-	<div
-		class="fixed top-0 right-0 z-50 flex h-full w-72 flex-col bg-white shadow-xl"
-		transition:fly={{ x: 300, duration: 250, opacity: 1 }}
-	>
-		<!-- Drawer header -->
-		<div class="flex items-center justify-between border-b border-border px-5 py-3">
-			<div class="flex items-center gap-2">
-				<Logo size={20} />
-				<span
-					class="text-sm font-semibold text-heading"
-					style="font-family: 'Plus Jakarta Sans', sans-serif;"
-				>
-					PDFman
-				</span>
-			</div>
-			<button
-				class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-100"
-				aria-label="Tutup menu"
-				onclick={() => (drawerOpen = false)}
-			>
-				<CloseOutline width={18} height={18} class="text-heading" />
-			</button>
-		</div>
-
-		<!-- Drawer body -->
-		<nav class="flex flex-1 flex-col overflow-y-auto px-4 py-2">
-			<!-- Accordion Tools -->
-			<button
-				class="flex w-full items-center justify-between px-2 py-3 text-sm font-semibold text-heading"
-				onclick={() => (toolsExpanded = !toolsExpanded)}
-			>
-				Tools
-				<ChevronDownOutline
-					class="text-body transition-transform duration-200"
-					style="transform: rotate({toolsExpanded ? 180 : 0}deg)"
-				/>
-			</button>
-
-			{#if toolsExpanded}
-				<div class="mb-1 flex flex-col">
-					{#each tools as tool (tool.id)}
-						<a
-							href={resolve(tool.href)}
-							class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-body hover:bg-surface hover:text-heading"
-							onclick={() => (drawerOpen = false)}
-						>
-							<tool.icon size="md" class="text-brand-500" />
-							{tool.title}
-							{#if tool.soon}
-								<span
-									class=" ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700"
-								>
-									Segera
-								</span>
-							{/if}
-						</a>
-					{/each}
-				</div>
-			{/if}
-
-			<!-- Link lainnya -->
-			<a
-				href={resolve('/how-it-works')}
-				class="flex items-center px-2 py-3 text-sm font-semibold text-heading hover:text-brand-500"
-				onclick={() => (drawerOpen = false)}
-			>
-				Cara Kerja
-			</a>
-			<a
-				href={resolve('/about')}
-				class="flex items-center px-2 py-3 text-sm font-semibold text-heading hover:text-brand-500"
-				onclick={() => (drawerOpen = false)}
-			>
-				About
-			</a>
-
-			<!-- Divider -->
-			<div class="my-2 border-t border-border"></div>
-
-			<!-- Dark mode toggle -->
-			<div class="flex items-center justify-between px-2 py-3">
-				<span class="text-sm font-semibold text-heading">Mode gelap</span>
-				<!-- Toggle switch (placeholder, fungsional nanti) -->
-				<button
-					class="relative h-6 w-11 rounded-full bg-gray-200 transition-colors"
-					role="switch"
-					aria-checked="false"
-					aria-label="Toggle dark mode"
-				>
-					<span
-						class="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"
-					></span>
-				</button>
-			</div>
-		</nav>
-	</div>
-{/if}
-
-<!-- Navbar -->
-<header class="flex items-center justify-between border-b border-border bg-white px-5 py-3">
-	<!-- Logo -->
-	<div class="flex items-center gap-2">
-		<!-- Emblem kecil -->
-		<Logo size={29} />
-		<span
-			class="text-[17px] font-bold text-heading"
-			style="font-family: 'Plus Jakarta Sans', sans-serif;"
-		>
-			PDFman
-		</span>
-	</div>
-
-	<!-- Action -->
-	<div class="flex items-center gap-3">
-		<!-- Dark mode toggle placeholder -->
-		<button
-			class="flex h-8 w-8 items-center justify-center rounded-full border border-border"
-			aria-label="Toggle dark mode"
-		>
-			<MoonOutline width={18} height={18} class="text-heading" />
-		</button>
-		<!-- Hamburger -->
-		<button
-			class="flex h-8 w-8 items-center justify-center"
-			aria-label="Open menu"
-			onclick={() => (drawerOpen = true)}
-		>
-			<BarsOutline width={24} height={24} class="text-heading " />
-		</button>
-	</div>
-</header>
+<AppHeader />
 
 <!-- Hero -->
 <section class="flex flex-col items-center gap-4 bg-surface px-5 pt-12 pb-10 text-center">
@@ -342,23 +136,4 @@
 	</a>
 </section>
 
-<!-- Footer -->
-<footer class="border-t border-border px-5 py-8">
-	<div class="mb-2 flex items-center gap-2">
-		<Logo size={20} />
-		<span
-			class="text-sm font-bold text-heading"
-			style="font-family: 'Plus Jakarta Sans', sans-serif;"
-		>
-			PDFman
-		</span>
-	</div>
-
-	<p class="mb-4 text-sm text-body">Pahlawan PDF yang bekerja 100% di browsermu.</p>
-	<div class="flex gap-4 text-sm text-body">
-		<a href={resolve('/how-it-works')} class="hover:text-brand-500">Cara Kerja</a>
-		<a href={resolve('/about')} class="hover:text-brand-500">About</a>
-		<a href="https://github.com/isnandar1471/pdfman" class="hover:text-brand-500">Github</a>
-	</div>
-	<p class="mt-4 text-xs text-muted">© 2026 PDFman · Proyek portfolio</p>
-</footer>
+<AppFooter />
