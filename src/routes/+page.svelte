@@ -67,7 +67,7 @@
 </section>
 
 <!-- Tools -->
-<section class="flex flex-col gap-3 px-5 py-10">
+<section id="tools" class="flex flex-col gap-3 px-5 py-10">
 	<h2
 		class="mb-0 text-2xl font-bold text-heading"
 		style="font-family: 'Plus Jakarta Sans', sans-serif;"
