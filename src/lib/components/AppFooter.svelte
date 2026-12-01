@@ -4,10 +4,13 @@
 </script>
 
 <footer class="border-t border-border bg-surface px-5 py-8">
-	<div class="mb-2 flex items-center gap-2">
+	<a
+		href={resolve('/')}
+		class="mb-2 inline-flex items-center gap-2 transition-opacity hover:opacity-80"
+	>
 		<Logo size={20} />
 		<span class=" font-display text-sm font-bold text-heading">PDFman</span>
-	</div>
+	</a>
 
 	<p class="mb-4 text-sm text-body">Pahlawan PDF yang bekerja 100% di browsermu.</p>
 

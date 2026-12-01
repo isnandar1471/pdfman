@@ -28,10 +28,14 @@
 		transition:fly={{ x: 300, duration: 250, opacity: 1 }}
 	>
 		<div class="flex items-center justify-between border-b border-border px-5 py-3">
-			<div class="flex items-center gap-2">
+			<a
+				href={resolve('/')}
+				class="flex items-center gap-2 transition-opacity hover:opacity-80"
+				onclick={() => (drawerOpen = false)}
+			>
 				<Logo size={20} />
 				<span class="font-display text-sm font-semibold text-heading">PDFman</span>
-			</div>
+			</a>
 			<button
 				class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-100"
 				aria-label="Tutup menu"
@@ -110,10 +114,10 @@
 {/if}
 
 <header class="flex items-center justify-between border-b border-border bg-white px-5 py-3">
-	<div class="flex items-center gap-2">
+	<a href={resolve('/')} class="flex items-center gap-2 transition-opacity hover:opacity-80">
 		<Logo size={30} />
 		<span class="font-display text-[17px] font-bold text-heading">PDFman</span>
-	</div>
+	</a>
 
 	<div class="flex items-center gap-3">
 		<button
