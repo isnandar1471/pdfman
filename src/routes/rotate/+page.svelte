@@ -1,3 +1,3 @@
 <svelte:head>
-	<title>Rotate PDF - PDFman</title>
+  <title>Rotate PDF - PDFman</title>
 </svelte:head>

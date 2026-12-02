@@ -1,3 +1,3 @@
 <svelte:head>
-	<title>Hapus Halaman - PDFman</title>
+  <title>Hapus Halaman - PDFman</title>
 </svelte:head>

@@ -1,71 +1,71 @@
 import type { RouteId } from '$app/types';
 import {
-	ExpandOutline,
-	FileCirclePlusOutline,
-	ImageOutline,
-	RefreshOutline,
-	ShareNodesOutline,
-	TrashBinOutline
+  ExpandOutline,
+  FileCirclePlusOutline,
+  ImageOutline,
+  RefreshOutline,
+  ShareNodesOutline,
+  TrashBinOutline
 } from 'flowbite-svelte-icons';
 
 export type IconComponent = typeof ExpandOutline;
 
 export interface ToolMeta {
-	id: string;
-	title: string;
-	desc: string;
-	href: RouteId;
-	soon: boolean;
-	icon: IconComponent;
+  id: string;
+  title: string;
+  desc: string;
+  href: RouteId;
+  soon: boolean;
+  icon: IconComponent;
 }
 
 export const tools: ToolMeta[] = [
-	{
-		id: 'merge',
-		title: 'Merge PDF',
-		desc: 'Gabungkan beberapa PDF.',
-		href: '/merge',
-		soon: false,
-		icon: ExpandOutline
-	},
-	{
-		id: 'split',
-		title: 'Split PDF',
-		desc: 'Pisahkan halaman PDF.',
-		href: '/split',
-		soon: true,
-		icon: ShareNodesOutline
-	},
-	{
-		id: 'rotate',
-		title: 'Rotate PDF',
-		desc: 'Putar halaman PDF.',
-		href: '/rotate',
-		soon: true,
-		icon: RefreshOutline
-	},
-	{
-		id: 'delete',
-		title: 'Hapus Halaman',
-		desc: 'Buang halaman yang tidak perlu.',
-		href: '/delete',
-		soon: true,
-		icon: TrashBinOutline
-	},
-	{
-		id: 'img-to-pdf',
-		title: 'Gambar ke PDF',
-		desc: 'Ubah JPG/PNG jadi PDF.',
-		href: '/img-to-pdf',
-		soon: true,
-		icon: ImageOutline
-	},
-	{
-		id: 'pdf-to-img',
-		title: 'PDF ke Gambar',
-		desc: 'Ekspor halaman jadi gambar.',
-		href: '/pdf-to-img',
-		soon: true,
-		icon: FileCirclePlusOutline
-	}
+  {
+    id: 'merge',
+    title: 'Merge PDF',
+    desc: 'Gabungkan beberapa PDF.',
+    href: '/merge',
+    soon: false,
+    icon: ExpandOutline
+  },
+  {
+    id: 'split',
+    title: 'Split PDF',
+    desc: 'Pisahkan halaman PDF.',
+    href: '/split',
+    soon: true,
+    icon: ShareNodesOutline
+  },
+  {
+    id: 'rotate',
+    title: 'Rotate PDF',
+    desc: 'Putar halaman PDF.',
+    href: '/rotate',
+    soon: true,
+    icon: RefreshOutline
+  },
+  {
+    id: 'delete',
+    title: 'Hapus Halaman',
+    desc: 'Buang halaman yang tidak perlu.',
+    href: '/delete',
+    soon: true,
+    icon: TrashBinOutline
+  },
+  {
+    id: 'img-to-pdf',
+    title: 'Gambar ke PDF',
+    desc: 'Ubah JPG/PNG jadi PDF.',
+    href: '/img-to-pdf',
+    soon: true,
+    icon: ImageOutline
+  },
+  {
+    id: 'pdf-to-img',
+    title: 'PDF ke Gambar',
+    desc: 'Ekspor halaman jadi gambar.',
+    href: '/pdf-to-img',
+    soon: true,
+    icon: FileCirclePlusOutline
+  }
 ] as const;

@@ -3,30 +3,30 @@
 @source '../../node_modules/flowbite-svelte-icons/dist';
 
 @theme {
-	/* Fonts */
-	--font-sans: 'Inter', sans-serif;
-	--font-display: 'Plus Jakarta Sans', sans-serif;
-	/* Brand colors */
-	--color-brand-50: #eeedfb;
-	--color-brand-100: #edecff;
-	--color-brand-500: #4337ca;
-	--color-brand-600: #3730a3;
-	/* Neutrals (dari Figma) */
-	--color-surface: #f8fafb; /* bg hero & kode etik */
-	--color-border: #e2e8f0; /* border card */
-	--color-border-soft: #cdd5df; /* border button secondary */
-	--color-heading: #0f1729; /* teks judul */
-	--color-body: #64748b; /* teks body */
-	--color-muted: #94a3b8; /* teks muted */
-	/* Icon badge bg */
-	--color-icon-bg: #eef0ff;
+  /* Fonts */
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  /* Brand colors */
+  --color-brand-50: #eeedfb;
+  --color-brand-100: #edecff;
+  --color-brand-500: #4337ca;
+  --color-brand-600: #3730a3;
+  /* Neutrals (dari Figma) */
+  --color-surface: #f8fafb; /* bg hero & kode etik */
+  --color-border: #e2e8f0; /* border card */
+  --color-border-soft: #cdd5df; /* border button secondary */
+  --color-heading: #0f1729; /* teks judul */
+  --color-body: #64748b; /* teks body */
+  --color-muted: #94a3b8; /* teks muted */
+  /* Icon badge bg */
+  --color-icon-bg: #eef0ff;
 }
 * {
-	box-sizing: border-box;
+  box-sizing: border-box;
 }
 body {
-	font-family: var(--font-sans);
-	background: white;
-	color: var(--color-heading);
-	-webkit-font-smoothing: antialiased;
+  font-family: var(--font-sans);
+  background: white;
+  color: var(--color-heading);
+  -webkit-font-smoothing: antialiased;
 }
