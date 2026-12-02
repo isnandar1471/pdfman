@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<title>Bagaimana ia bekerja - PDFman</title>
+	<title>Cara Kerja - PDFman</title>
 </svelte:head>
 
 <AppHeader />

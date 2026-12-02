@@ -46,9 +46,11 @@ export async function inspectPdfFile(file: File): Promise<number> {
 	} catch (err) {
 		const message = err instanceof Error ? err.message.toLowerCase() : '';
 		if (message.includes('encrypted')) {
-			throw new Error('File dilindungi password dan belum bisa digabung.', { cause: err });
+			throw new Error('File ini terkunci password. PDFman belum bisa membukanya.', { cause: err });
 		}
-		throw new Error('File bukan PDF yang valid atau rusak.', { cause: err });
+		throw new Error('PDFman tidak bisa membaca file ini &mdash; bukan PDF yang valid atau rusak.', {
+			cause: err
+		});
 	}
 }
 
@@ -101,7 +103,7 @@ export async function mergePdfFiles(
 /**
  * Picu unduhan file PDF di browser dari Uint8Array.
  */
-export function downloadPdfBytes(bytes: Uint8Array, filename = 'merged.pdf'): void {
+export function downloadPdfBytes(bytes: Uint8Array, filename = 'gabungan-pdfman.pdf'): void {
 	const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
 	const url = URL.createObjectURL(blob);
 

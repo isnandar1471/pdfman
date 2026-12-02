@@ -52,7 +52,7 @@
 				href={`${resolve('/')}#tools`}
 				class="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-heading transition-colors hover:bg-surface"
 			>
-				Lihat semua tool
+				Lihat semua kekuatan
 			</a>
 		</div>
 	</section>

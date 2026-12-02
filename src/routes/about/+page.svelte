@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>About - PDFman</title>
+	<title>Tentang - PDFman</title>
 </svelte:head>
 
 <AppHeader />

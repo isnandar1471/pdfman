@@ -2,7 +2,7 @@
 	import FileDropzone from '#lib/components/FileDropzone.svelte';
 	import ToolPageLayout from '#lib/components/ToolPageLayout.svelte';
 
-	const steps = ['Pilih file', 'Pilih halaman', 'Proses', 'Download'];
+	const steps = ['Pilih file', 'Pilih halaman', 'Proses', 'Unduh'];
 	let files = $state<File[]>([]);
 </script>
 

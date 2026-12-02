@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatFileSize } from '#lib/pdf/merge.ts';
 	import { FileCirclePlusOutline, TrashBinOutline } from 'flowbite-svelte-icons';
 
 	interface Props {
@@ -13,7 +14,7 @@
 
 	let {
 		title = 'Serahkan PDF-mu ke PDFman',
-		hint = 'Ketuk untuk memilih dari perangkatmu',
+		hint = 'Ketuk atau seret file dari perangkatmu',
 		buttonLabel = 'Pilih file PDF',
 		accept = 'application/pdf,.pdf',
 		multiple = true,
@@ -99,7 +100,7 @@
 				<li class="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs">
 					<FileCirclePlusOutline width={16} height={16} class="shrink-0 text-brand-50" />
 					<span class="min-w-0 flex-1 truncate text-heading">{file.name}</span>
-					<span class="shrink-0 text-muted">{(file.size / 1024).toFixed(0)} KB</span>
+					<span class="shrink-0 text-muted">{formatFileSize(file.size)}</span>
 					<button
 						type="button"
 						aria-label="Hapus {file.name}"

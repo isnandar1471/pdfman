@@ -15,7 +15,7 @@ export interface SecurityPoint {
 export const steps = [
 	{ title: 'Pilih file', desc: 'File dibaca langsung dari perangkatmu.' },
 	{ title: 'Diproses di browser', desc: 'PDF diolah di memori perangkatmu.' },
-	{ title: 'Download hasil', desc: 'File hasil langsung bisa disimpan.' }
+	{ title: 'Unduh hasil', desc: 'File hasil langsung bisa disimpan.' }
 ];
 
 export const comparisons = [

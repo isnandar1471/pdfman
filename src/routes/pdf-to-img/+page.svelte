@@ -1,3 +1,3 @@
 <svelte:head>
-	<title>PDF to Image - PDFman</title>
+	<title>PDF ke Gambar - PDFman</title>
 </svelte:head>

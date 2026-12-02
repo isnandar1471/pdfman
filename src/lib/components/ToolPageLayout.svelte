@@ -30,7 +30,7 @@
 
 <main class="mx-auto w-full max-w-md px-5 pt-4 pb-10">
 	<nav aria-label="Breadcrumb" class="mb-4 text-xs text-body">
-		<a href={resolve('/')} class="hover:text-brand-500">Home</a>
+		<a href={resolve('/')} class="hover:text-brand-500">Markas</a>
 		<span class="mx-1.5 text-muted">/</span>
 		<span class="font-medium text-heading">{title}</span>
 	</nav>

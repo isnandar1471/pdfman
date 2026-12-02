@@ -17,7 +17,7 @@
 	} from '#lib/pdf/merge.ts';
 	import { resolve } from '$app/paths';
 
-	const steps = ['Pilih file', 'Atur urutan', 'Proses', 'Download'];
+	const steps = ['Pilih file', 'Atur urutan', 'Proses', 'Unduh'];
 
 	let activeStep = $state(0);
 	let files = $state<File[]>([]);
@@ -33,7 +33,7 @@
 	// State hasil (Step 3)
 	let resultBytes = $state<Uint8Array | null>(null);
 	let resultTotalPages = $state(0);
-	let outputFilename = $state('merged.pdf');
+	let outputFilename = $state('gabungan-pdfman.pdf');
 
 	// Input tersembunyi untuk tombol "+ Tambah" di Step 1
 	let addInput = $state<HTMLInputElement>();
@@ -65,7 +65,7 @@
 						it.id === entry.id ? { ...it, pageCount, status: 'ready' } : it
 					);
 				} catch (err) {
-					const message = err instanceof Error ? err.message : 'Gagal membaca file PDF.';
+					const message = err instanceof Error ? err.message : 'PDFman gagal membaca file ini.';
 					items = items.map((it) =>
 						it.id === entry.id ? { ...it, status: 'error', error: message } : it
 					);
@@ -135,7 +135,10 @@
 				activeStep = 1;
 				return;
 			}
-			mergeError = err instanceof Error ? err.message : 'Terjadi kesalahan saat menggabungkan PDF.';
+			mergeError =
+				err instanceof Error
+					? err.message
+					: 'Aksi PDFman terhenti karena ada kendala saat menggabungkan file.';
 		} finally {
 			abortController = null;
 		}
@@ -147,7 +150,7 @@
 
 	function handleDownload() {
 		if (!resultBytes) return;
-		const cleanName = outputFilename.trim() || 'merged.pdf';
+		const cleanName = outputFilename.trim() || 'gabungan-pdfman.pdf';
 		const finalName = cleanName.toLowerCase().endsWith('.pdf') ? cleanName : `${cleanName}.pdf`;
 		downloadPdfBytes(resultBytes, finalName);
 	}
@@ -222,7 +225,7 @@
 	// 		files = mockItems.map((m) => m.file);
 	// 		resultBytes = new Uint8Array(16); // cukup non-null agar blok {#if activeStep === 3 && resultBytes} tampil
 	// 		resultTotalPages = 24;
-	// 		outputFilename = 'merged.pdf';
+	// 		outputFilename = 'gabungan-pdfman.pdf';
 	// 		activeStep = 3;
 	// 	}
 	// });
@@ -354,7 +357,7 @@
 	{:else if activeStep === 2}
 		<div class="rounded-2xl border border-border bg-white p-6 text-center">
 			{#if mergeError}
-				<p class="font-display text-base font-bold text-red-600">Gagal menggabungkan PDF</p>
+				<p class="font-display text-base font-bold text-red-600">Misi gagal dijalankan</p>
 				<p class="mt-2 text-sm text-body">{mergeError}</p>
 			{:else}
 				<p class="font-display text-base font-bold text-heading">PDFman sedang beraksi&hellip;</p>
@@ -459,7 +462,7 @@
 					class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600"
 				>
 					<DownloadOutline width={18} height={18} />
-					Download PDF
+					Unduh PDF
 				</button>
 				<div class="grid grid-cols-2 gap-2.5">
 					<button

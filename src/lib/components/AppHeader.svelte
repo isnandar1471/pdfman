@@ -50,7 +50,7 @@
 				class="flex w-full items-center justify-between px-2 py-3 text-sm font-semibold text-heading"
 				onclick={() => (toolsExpanded = !toolsExpanded)}
 			>
-				Tools
+				Kekuatan
 				<ChevronDownOutline
 					class="text-body transition-transform duration-200"
 					style="transform: rotate({toolsExpanded ? 180 : 0}deg);"
@@ -91,7 +91,7 @@
 				class="flex items-center px-2 py-3 text-sm font-semibold text-heading hover:text-brand-500"
 				onclick={() => (drawerOpen = false)}
 			>
-				About
+				Tentang
 			</a>
 
 			<div class="my-2 border-t border-border"></div>
@@ -102,7 +102,7 @@
 					class="relative h-6 w-11 rounded-full bg-gray-200 transition-colors"
 					role="switch"
 					aria-checked="false"
-					aria-label="Toggle dark mode"
+					aria-label="Ubah mode gelap"
 				>
 					<span
 						class="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"
@@ -122,13 +122,13 @@
 	<div class="flex items-center gap-3">
 		<button
 			class="flex h-8 w-8 items-center justify-center rounded-full border border-border"
-			aria-label="Toggle dark mode"
+			aria-label="Ubah mode gelap"
 		>
 			<MoonOutline width={18} height={18} class="text-heading" />
 		</button>
 		<button
 			class="flex h-8 w-8 items-center justify-center"
-			aria-label="Open menu"
+			aria-label="Buka menu"
 			onclick={() => (drawerOpen = true)}
 		>
 			<BarsOutline width={24} height={24} class="text-heading" />
