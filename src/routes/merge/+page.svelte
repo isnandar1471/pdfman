@@ -341,7 +341,7 @@
 						{#if hasLoading}
 							Menghitung&hellip;
 						{:else}
-							sumPages
+							{sumPages}
 						{/if}
 					</p>
 				</div>
