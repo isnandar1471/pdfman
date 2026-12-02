@@ -40,8 +40,11 @@
 						i > active && 'border-border-soft bg-white text-muted'
 					]}
 				>
-					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-					{@html i < active ? '&check;' : i + 1}
+					{#if i < active}
+						&check;
+					{:else}
+						{i + 1}
+					{/if}
 				</span>
 				<span
 					class={[
