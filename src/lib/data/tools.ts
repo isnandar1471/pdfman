@@ -25,7 +25,7 @@ export const tools: ToolMeta[] = [
 		title: 'Merge PDF',
 		desc: 'Gabungkan beberapa PDF.',
 		href: '/merge',
-		soon: true,
+		soon: false,
 		icon: ExpandOutline
 	},
 	{
