@@ -22,7 +22,7 @@ export interface ToolMeta {
 export const tools: ToolMeta[] = [
   {
     id: 'merge',
-    title: 'Merge PDF',
+    title: 'Gabungkan PDF',
     desc: 'Gabungkan beberapa PDF.',
     href: '/merge',
     soon: false,
@@ -33,7 +33,7 @@ export const tools: ToolMeta[] = [
     title: 'Split PDF',
     desc: 'Pisahkan halaman PDF.',
     href: '/split',
-    soon: true,
+    soon: false,
     icon: ShareNodesOutline
   },
   {
