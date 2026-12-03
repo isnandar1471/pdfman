@@ -5,51 +5,31 @@
   }
 
   let { steps, active }: Props = $props();
-  const inset = $derived(50 / steps.length);
-  const progress = $derived((active / Math.max(steps.length - 1, 1)) * (100 - 2 * inset));
 </script>
 
-<div class="flex flex-col gap-3">
-  <div class="flex items-center justify-between text-xs">
-    <span class="text-body">Langkah {active + 1} dari {steps.length} </span>
-    <span class="font-semibold text-brand-500">{steps[active]}</span>
+<div class="flex flex-col gap-2.5">
+  <div class="flex items-center justify-between">
+    <span class="text-xs font-medium text-body">Langkah {active + 1} dari {steps.length}</span>
+    <span class="text-sm font-semibold text-heading">{steps[active]}</span>
   </div>
 
-  <ol class="relative grid" style="grid-template-columns: repeat({steps.length}, minmax(0, 1fr));">
-    <span
-      class="absolute top-3 h-0.5 bg-border"
-      style="left: {inset}%; right: {inset}%;"
-      aria-hidden="true"
-    ></span>
-    <span
-      class="absolute top-3 h-0.5 bg-brand-500 transition-[width] duration-300"
-      style="left: {inset}%; width: {progress}%;"
-      aria-hidden="true"
-    ></span>
-
+  <ol
+    class="grid gap-1.5"
+    style="grid-template-columns: repeat({steps.length}, minmax(0, 1fr));"
+  >
     {#each steps as label, i (label)}
-      <li
-        class=" relative z-10 flex flex-col items-center gap-1.5"
-        aria-current={i === active ? 'step' : undefined}
-      >
+      <li class="flex flex-col gap-2.5" aria-current={i === active ? 'step' : undefined}>
         <span
           class={[
-            'flex h-6 w-6 items-center justify-center rounded-full border text-[10px] font-bold transition-colors',
-            i < active && 'border-brand-500 bg-brand-500 text-white',
-            i === active && 'border-brand-500 bg-white text-brand-500',
-            i > active && 'border-border-soft bg-white text-muted'
+            'h-1.5 w-full rounded-[3px] transition-colors',
+            i <= active ? 'bg-brand-500' : 'bg-[#e0e7ff]'
           ]}
-        >
-          {#if i < active}
-            &check;
-          {:else}
-            {i + 1}
-          {/if}
-        </span>
+        ></span>
         <span
           class={[
-            'text-center text-[10px] leading-tight',
-            i <= active && 'font-semibold text-heading',
+            'text-center text-xs leading-4',
+            i === active && 'font-semibold text-heading',
+            i < active && 'text-slate-600',
             i > active && 'text-muted'
           ]}
         >

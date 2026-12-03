@@ -14,7 +14,7 @@
 
   let {
     title = 'Serahkan PDF-mu ke PDFman',
-    hint = 'Ketuk atau seret file dari perangkatmu',
+    hint = 'Ketuk untuk memilih dari perangkatmu',
     buttonLabel = 'Pilih file PDF',
     accept = 'application/pdf,.pdf',
     multiple = true,
@@ -50,9 +50,9 @@
   tabindex="0"
   aria-label={title}
   class={[
-    'flex min-h-70 w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-6 text-center transition-colors',
-    dragging && 'border-brand-500 bg-brand-50',
-    !dragging && 'border-border-soft bg-white hover:border-brand-500 hover:bg-brand-50'
+    'flex min-h-75 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-5 text-center transition-colors',
+    dragging && 'border-brand-500 bg-brand-100',
+    !dragging && 'border-[#a5b4fc] bg-[#eef2ff] hover:border-brand-500 hover:bg-brand-100'
   ]}
   onclick={() => input.click()}
   onkeydown={(event) => {
@@ -68,17 +68,14 @@
   ondragleave={() => (dragging = false)}
   ondrop={handleDrop}
 >
-  <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-icon-bg">
+  <div class="flex h-13 w-13 items-center justify-center rounded-full bg-[#e0e7ff]">
     <FileCirclePlusOutline size="lg" class="text-brand-500" />
   </div>
 
-  <p class="font-display text-sm font-bold text-heading">{title}</p>
-  <p class="text-xs text-body">{hint}</p>
+  <p class="font-display text-lg font-semibold text-heading">{title}</p>
+  <p class="text-sm text-body">{hint}</p>
 
-  <span
-    class="texxtsm mt-1 rounded-lg bg-brand-500 px-5 py-3
-   font-semibold text-white"
-  >
+  <span class="mt-1 rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white">
     {buttonLabel}
   </span>
 
@@ -98,7 +95,7 @@
     <ul class="mt-4 w-full space-y-2 text-left">
       {#each files as file, i (i)}
         <li class="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs">
-          <FileCirclePlusOutline width={16} height={16} class="shrink-0 text-brand-50" />
+          <FileCirclePlusOutline width={16} height={16} class="shrink-0 text-brand-500" />
           <span class="min-w-0 flex-1 truncate text-heading">{file.name}</span>
           <span class="shrink-0 text-muted">{formatFileSize(file.size)}</span>
           <button
