@@ -49,12 +49,15 @@
     <h2 class="font-display text-2xl leading-8 font-bold text-heading">Di balik topeng</h2>
     <div class="flex flex-col items-center gap-3 rounded-2xl border border-border p-6 text-center">
       <div
-        class="flex h-28 w-28 items-center justify-center rounded-full bg-brand-500 text-4xl font-extrabold text-white"
+        class="flex h-28 w-28 items-center justify-center rounded-full bg-brand-500 text-4xl
+          font-extrabold text-white"
       >
         {creator.initials}
       </div>
 
-      <h3 class="font-display text-2xl leading-8 font-bold text-heading">{creator.name}</h3>
+      <h3 class="font-display text-2xl leading-8 font-bold text-heading">
+        {creator.name}
+      </h3>
       <p class="text-sm font-medium text-body">{creator.role}</p>
       <p class="text-sm leading-5 text-body">{creator.bio}</p>
 
@@ -63,7 +66,8 @@
           <a
             href={link.href}
             rel="external"
-            class="rounded-lg border border-border px-3 py-2.5 text-sm font-medium text-heading transition-colors hover:bg-surface"
+            class="rounded-lg border border-border px-3 py-2.5 text-sm font-medium text-heading
+              transition-colors hover:bg-surface"
           >
             {link.label}
           </a>
@@ -78,7 +82,8 @@
     <a
       href={sourceUrl}
       rel="external"
-      class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors"
+      class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm
+        font-medium text-white transition-colors"
     >
       <CodeOutline width={16} height={16} />
       Lihat source code di GitHub

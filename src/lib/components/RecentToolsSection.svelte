@@ -32,15 +32,20 @@
       {#each recentTools as tool (tool.id)}
         <a
           href={resolve(tool.href)}
-          class="flex shrink-0 items-center gap-2.5 rounded-xl border border-border bg-white py-2.5 pr-3.5 pl-2.5 transition-shadow hover:shadow-sm"
+          class="flex shrink-0 items-center gap-2.5 rounded-xl border border-border bg-white py-2.5
+            pr-3.5 pl-2.5 transition-shadow hover:shadow-sm"
         >
           <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-icon-bg">
             <tool.icon width={16} height={16} class="text-brand-500" />
           </div>
 
           <div class="flex flex-col gap-0.5">
-            <span class="text-sm font-semibold whitespace-nowrap text-heading">{tool.title}</span>
-            <span class=" text-xs whitespace-nowrap text-body">{tool.relativeTime}</span>
+            <span class="text-sm font-semibold whitespace-nowrap text-heading">
+              {tool.title}
+            </span>
+            <span class="text-xs whitespace-nowrap text-body">
+              {tool.relativeTime}
+            </span>
           </div>
         </a>
       {/each}

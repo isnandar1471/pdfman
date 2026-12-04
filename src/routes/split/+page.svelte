@@ -345,7 +345,8 @@
       <!-- File bar -->
       <div class="flex items-center gap-2.5 rounded-[10px] bg-surface p-3">
         <span
-          class="flex h-7 w-5.5 shrink-0 items-center justify-center rounded-md bg-rose-50 text-[8px] font-bold text-rose-700"
+          class="flex h-7 w-5.5 shrink-0 items-center justify-center rounded-md bg-rose-50
+            text-[8px] font-bold text-rose-700"
         >
           PDF
         </span>
@@ -358,7 +359,8 @@
         <button
           type="button"
           onclick={() => replaceInput?.click()}
-          class="shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium text-brand-500 transition-colors hover:bg-white"
+          class="shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium text-brand-500
+            transition-colors hover:bg-white"
         >
           Ganti
         </button>
@@ -384,7 +386,8 @@
           <p class="text-base font-semibold text-heading">Mode split</p>
 
           <div
-            class="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-lg border border-border bg-white"
+            class="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-lg border
+              border-border bg-white"
           >
             <button
               type="button"
@@ -431,7 +434,9 @@
               value={mode === 'range' ? rangeInput : pageInput}
               placeholder={mode === 'range' ? 'Contoh: 1-3, 4-6' : 'Contoh: 1-3, 5'}
               oninput={(e) => handlePageInputChange(e.currentTarget.value)}
-              class="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-3 text-base text-heading placeholder:text-muted focus:border-brand-500 focus:bg-white focus:outline-none"
+              class="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-3 text-base
+                text-heading placeholder:text-muted focus:border-brand-500 focus:bg-white
+                focus:outline-none"
             />
             {#if inputError}
               <p class="mt-1 text-xs text-red-600">{inputError}</p>
@@ -454,7 +459,8 @@
             <button
               type="button"
               onclick={toggleSelectAll}
-              class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
+              class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
+                text-heading transition-colors hover:bg-surface"
             >
               {allSelected ? 'Batal pilih' : 'Pilih semua'}
             </button>
@@ -486,7 +492,8 @@
               >
                 <div
                   class={[
-                    'relative flex aspect-3/4 w-full flex-col justify-between rounded-md border bg-white p-3.5 transition-colors',
+                    `relative flex aspect-3/4 w-full flex-col justify-between rounded-md border
+                    bg-white p-3.5 transition-colors`,
                     isSelected && mode !== 'range'
                       ? 'border-2 border-brand-500'
                       : 'border-border group-hover:border-border-soft'
@@ -506,7 +513,8 @@
                   {#if mode !== 'range'}
                     <span
                       class={[
-                        'absolute top-2.5 right-2.5 flex h-6.5 w-6.5 items-center justify-center rounded-full border-2 transition-colors',
+                        `absolute top-2.5 right-2.5 flex h-6.5 w-6.5 items-center justify-center
+                        rounded-full border-2 transition-colors`,
                         isSelected
                           ? 'border-brand-500 bg-brand-500 text-white'
                           : 'border-border-soft bg-white'
@@ -537,7 +545,8 @@
     </div>
   {:else if activeStep === 2}
     <div
-      class="flex min-h-90 flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-surface p-5 text-center"
+      class="flex min-h-90 flex-col items-center justify-center gap-4 rounded-2xl border
+        border-border bg-surface p-5 text-center"
     >
       {#if splitError}
         <p class="font-display text-xl font-bold text-red-600">Misi gagal dijalankan</p>
@@ -545,13 +554,15 @@
         <button
           type="button"
           onclick={() => (activeStep = 1)}
-          class="rounded-lg border border-border-soft bg-white px-4 py-2 text-sm font-medium text-heading transition-colors hover:bg-slate-50"
+          class="rounded-lg border border-border-soft bg-white px-4 py-2 text-sm font-medium
+            text-heading transition-colors hover:bg-slate-50"
         >
           &larr; Kembali ke pilihan halaman
         </button>
       {:else}
         <span
-          class="h-12 w-12 animate-spin rounded-full border-[5px] border-brand-500 border-t-transparent"
+          class="h-12 w-12 animate-spin rounded-full border-[5px] border-brand-500
+            border-t-transparent"
           aria-hidden="true"
         ></span>
         <p class="font-display text-xl font-bold text-heading">PDFman sedang beraksi&hellip;</p>
@@ -571,7 +582,8 @@
         <button
           type="button"
           onclick={cancelSplit}
-          class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-slate-50"
+          class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
+            text-heading transition-colors hover:bg-slate-50"
         >
           Batal
         </button>
@@ -580,7 +592,8 @@
   {:else if activeStep === 3 && outputs.length > 0}
     <div class="space-y-5">
       <div
-        class="flex items-center gap-2.5 rounded-[10px] border border-emerald-200 bg-emerald-50 p-3.5"
+        class="flex items-center gap-2.5 rounded-[10px] border border-emerald-200 bg-emerald-50
+          p-3.5"
       >
         <CheckCircleSolid width={20} height={20} class="shrink-0 text-emerald-600" />
         <p class="text-sm font-semibold text-emerald-900">
@@ -598,12 +611,15 @@
               id="split-output-filename"
               type="text"
               bind:value={singleFileName}
-              class="w-full rounded-lg border border-border bg-surface px-3 py-3 text-base text-heading focus:border-brand-500 focus:outline-none"
+              class="w-full rounded-lg border border-border bg-surface px-3 py-3 text-base
+                text-heading focus:border-brand-500 focus:outline-none"
             />
           </div>
           <div class="flex items-center justify-between">
             <span class="text-body">Halaman</span>
-            <span class="font-semibold text-heading">{outputs[0].pageCount}</span>
+            <span class="font-semibold text-heading">
+              {outputs[0].pageCount}
+            </span>
           </div>
           <div class="flex items-center justify-between">
             <span class="text-body">Ukuran</span>
@@ -627,7 +643,9 @@
               <button
                 type="button"
                 onclick={() => downloadSingleOutput(item)}
-                class="flex shrink-0 items-center gap-1.5 rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
+                class="flex shrink-0 items-center gap-1.5 rounded-lg border border-border-soft
+                  bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors
+                  hover:bg-surface"
               >
                 <DownloadOutline width={14} height={14} />
                 Unduh
@@ -644,19 +662,23 @@
       <button
         type="button"
         onclick={goToSelectStep}
-        class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-600"
+        class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white
+          transition-colors hover:bg-brand-600"
       >
         Lanjut: pilih halaman &rarr;
       </button>
     {:else if activeStep === 1}
       <div
-        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3 pb-5"
+        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3
+          pb-5"
       >
         <button
           type="button"
           disabled={!canSubmitSplit}
           onclick={startSplit}
-          class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-[#f1f5f9] disabled:text-muted"
+          class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white
+            transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-[#f1f5f9]
+            disabled:text-muted"
         >
           {splitButtonLabel}
         </button>
@@ -667,7 +689,8 @@
       </div>
     {:else if activeStep === 3}
       <div
-        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3 pb-5"
+        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3
+          pb-5"
       >
         <button
           type="button"
@@ -675,7 +698,8 @@
             outputs.length === 1
               ? downloadSingleOutput(outputs[0], singleFileName)
               : downloadAllOutputs()}
-          class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-600"
+          class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3
+            text-sm font-medium text-white transition-colors hover:bg-brand-600"
         >
           <DownloadOutline width={18} height={18} />
           {outputs.length === 1 ? 'Unduh PDF' : `Unduh semua (${outputs.length} file)`}
@@ -684,14 +708,16 @@
           <button
             type="button"
             onclick={resetAll}
-            class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
+            class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
+              text-heading transition-colors hover:bg-surface"
           >
             Ulangi misi
           </button>
           <!-- eslint-disable svelte/no-navigation-without-resolve -->
           <a
             href={`${resolve('/')}#tools`}
-            class="flex items-center justify-center rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
+            class="flex items-center justify-center rounded-lg border border-border-soft bg-white
+              px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
           >
             Misi lain
           </a>

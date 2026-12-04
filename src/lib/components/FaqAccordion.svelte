@@ -22,10 +22,11 @@
     <div class="border-border" class:border-b={i < items.length - 1}>
       <button
         type="button"
-        class=" flex w-full items-center justify-between gap-3 px-4 py-4 text-left text-sm font-semibold text-heading {open ===
-        i
-          ? 'bg-surface'
-          : 'hover:bg-surface'}"
+        class={[
+          `flex w-full items-center justify-between gap-3 px-4 py-4 text-left text-sm font-semibold
+          text-heading`,
+          open === i ? 'bg-surface' : 'hover:bg-surface'
+        ]}
         aria-expanded={open === i}
         aria-controls={open === i ? `faq-answer-${i}` : undefined}
         onclick={() => (open = open === i ? null : i)}

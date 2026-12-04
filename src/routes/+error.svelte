@@ -43,14 +43,16 @@
     <div class="flex w-full flex-col gap-3.5">
       <a
         href={resolve('/')}
-        class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-600"
+        class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3
+          text-sm font-medium text-white transition-colors hover:bg-brand-600"
       >
         Kembali ke markas
       </a>
       <a
         // eslint-disable-next-line svelte/no-navigation-without-resolve
         href={`${resolve('/')}#tools`}
-        class="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-heading transition-colors hover:bg-surface"
+        class="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300
+          bg-white px-5 py-3 text-sm font-medium text-heading transition-colors hover:bg-surface"
       >
         Lihat semua kekuatan
       </a>

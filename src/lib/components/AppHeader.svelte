@@ -47,7 +47,8 @@
 
     <nav class="flex flex-1 flex-col overflow-y-auto px-4 py-2">
       <button
-        class="flex w-full items-center justify-between px-2 py-3 text-sm font-semibold text-heading"
+        class="flex w-full items-center justify-between px-2 py-3 text-sm font-semibold
+          text-heading"
         onclick={() => (toolsExpanded = !toolsExpanded)}
       >
         Kekuatan
@@ -62,14 +63,16 @@
           {#each tools as tool (tool.id)}
             <a
               href={resolve(tool.href)}
-              class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-body hover:bg-surface hover:text-heading"
+              class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-body
+                hover:bg-surface hover:text-heading"
               onclick={() => (drawerOpen = false)}
             >
               <tool.icon size="md" class="text-brand-500" />
               {tool.title}
               {#if tool.soon}
                 <span
-                  class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700"
+                  class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold
+                    text-amber-700"
                 >
                   Segera
                 </span>
@@ -105,7 +108,8 @@
           aria-label="Ubah mode gelap"
         >
           <span
-            class="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"
+            class="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow
+              transition-transform"
           ></span>
         </button>
       </div>

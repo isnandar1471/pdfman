@@ -17,7 +17,8 @@
   <!-- Hero -->
   <section class="flex flex-col items-center gap-3.5 bg-surface px-5 pt-12 pb-10 text-center">
     <span
-      class="inline-flex items-center gap-1.5 rounded-full border border-[#a5b4fc] bg-[#eef2ff] px-3 py-1.5 text-xs font-medium text-brand-500"
+      class="inline-flex items-center gap-1.5 rounded-full border border-[#a5b4fc] bg-[#eef2ff] px-3
+        py-1.5 text-xs font-medium text-brand-500"
     >
       <ShieldCheckOutline width={12} height={12} />
       Privasi
@@ -38,12 +39,15 @@
     {#each steps as step, i (step.title)}
       <div class="flex items-start gap-3.5 rounded-xl border border-border p-4">
         <span
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500 text-sm font-semibold text-white"
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500 text-sm
+            font-semibold text-white"
         >
           {i + 1}
         </span>
         <div class="flex flex-col gap-1">
-          <h3 class="text-base leading-6 font-semibold text-heading">{step.title}</h3>
+          <h3 class="text-base leading-6 font-semibold text-heading">
+            {step.title}
+          </h3>
           <p class="text-sm leading-5 text-body">{step.desc}</p>
         </div>
       </div>
@@ -102,13 +106,15 @@
   <!-- CTA -->
   <section class="flex flex-col gap-4 px-5 py-10">
     <h2
-      class="flex w-full items-center justify-center font-display text-2xl leading-8 font-bold text-heading"
+      class="flex w-full items-center justify-center font-display text-2xl leading-8 font-bold
+        text-heading"
     >
       Siap memanggil PDFman?
     </h2>
     <a
       href={resolve('/')}
-      class="flex w-full items-center justify-center rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-600"
+      class="flex w-full items-center justify-center rounded-lg bg-brand-500 px-5 py-3 text-sm
+        font-medium text-white transition-colors hover:bg-brand-600"
     >
       Panggil PDFman
     </a>

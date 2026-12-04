@@ -261,7 +261,8 @@
         </p>
         <button
           type="button"
-          class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
+          class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
+            text-heading transition-colors hover:bg-surface"
           onclick={() => addInput?.click()}
         >
           + Tambah
@@ -283,20 +284,26 @@
         {#each items as item, i (item.id)}
           <li class="flex items-center gap-3 rounded-[10px] border border-border bg-white p-3">
             <span
-              class="flex h-9 w-7 shrink-0 items-center justify-center rounded-md bg-rose-50 text-[8px] font-bold text-rose-700"
+              class="flex h-9 w-7 shrink-0 items-center justify-center rounded-md bg-rose-50
+                text-[8px] font-bold text-rose-700"
             >
               PDF
             </span>
 
             <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-semibold text-heading">{item.name}</p>
+              <p class="truncate text-sm font-semibold text-heading">
+                {item.name}
+              </p>
               {#if item.status === 'loading'}
                 <p class="mt-0.5 flex items-center gap-1.5 text-xs text-body">
                   <span
-                    class="inline-block h-3 w-3 shrink-0 animate-spin rounded-full border-2 border-brand-500 border-t-transparent"
+                    class="inline-block h-3 w-3 shrink-0 animate-spin rounded-full border-2
+                      border-brand-500 border-t-transparent"
                     aria-hidden="true"
                   ></span>
-                  <span>{formatFileSize(item.size)} &middot; Membaca file&hellip;</span>
+                  <span>
+                    {formatFileSize(item.size)} &middot; Membaca file&hellip;
+                  </span>
                 </p>
               {:else if item.status === 'error'}
                 <p class="mt-0.5 text-xs text-red-600">{item.error}</p>
@@ -312,7 +319,9 @@
                 type="button"
                 aria-label="Naikkan {item.name}"
                 disabled={i === 0}
-                class="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-body transition-colors hover:bg-surface hover:text-heading disabled:cursor-not-allowed disabled:opacity-40"
+                class="flex h-8 w-8 items-center justify-center rounded-lg border border-border
+                  text-body transition-colors hover:bg-surface hover:text-heading
+                  disabled:cursor-not-allowed disabled:opacity-40"
                 onclick={() => moveItem(i, -1)}
               >
                 <ArrowUpOutline width={14} height={14} />
@@ -321,7 +330,9 @@
                 type="button"
                 aria-label="Turunkan {item.name}"
                 disabled={i === items.length - 1}
-                class="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-body transition-colors hover:bg-surface hover:text-heading disabled:cursor-not-allowed disabled:opacity-40"
+                class="flex h-8 w-8 items-center justify-center rounded-lg border border-border
+                  text-body transition-colors hover:bg-surface hover:text-heading
+                  disabled:cursor-not-allowed disabled:opacity-40"
                 onclick={() => moveItem(i, 1)}
               >
                 <ArrowDownOutline width={14} height={14} />
@@ -329,7 +340,8 @@
               <button
                 type="button"
                 aria-label="Hapus {item.name}"
-                class="flex h-8 w-8 items-center justify-center rounded-lg text-body transition-colors hover:bg-red-50 hover:text-red-600"
+                class="flex h-8 w-8 items-center justify-center rounded-lg text-body
+                  transition-colors hover:bg-red-50 hover:text-red-600"
                 onclick={() => removeItem(item.id)}
               >
                 <TrashBinOutline width={18} height={18} />
@@ -364,13 +376,16 @@
         </div>
         <div class="flex items-center justify-between">
           <span class="text-body">Total ukuran</span>
-          <span class="font-semibold text-heading">{formatFileSize(sumSize)}</span>
+          <span class="font-semibold text-heading">
+            {formatFileSize(sumSize)}
+          </span>
         </div>
       </div>
     </div>
   {:else if activeStep === 2}
     <div
-      class="flex min-h-90 flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-surface p-5 text-center"
+      class="flex min-h-90 flex-col items-center justify-center gap-4 rounded-2xl border
+        border-border bg-surface p-5 text-center"
     >
       {#if mergeError}
         <p class="font-display text-xl font-bold text-red-600">Misi gagal dijalankan</p>
@@ -378,13 +393,15 @@
         <button
           type="button"
           onclick={() => (activeStep = 1)}
-          class="rounded-lg border border-border-soft bg-white px-4 py-2 text-sm font-medium text-heading transition-colors hover:bg-slate-50"
+          class="rounded-lg border border-border-soft bg-white px-4 py-2 text-sm font-medium
+            text-heading transition-colors hover:bg-slate-50"
         >
           &larr; Kembali ke daftar file
         </button>
       {:else}
         <span
-          class="h-12 w-12 animate-spin rounded-full border-[5px] border-brand-500 border-t-transparent"
+          class="h-12 w-12 animate-spin rounded-full border-[5px] border-brand-500
+            border-t-transparent"
           aria-hidden="true"
         ></span>
         <p class="font-display text-xl font-bold text-heading">PDFman sedang beraksi&hellip;</p>
@@ -404,7 +421,8 @@
         <button
           type="button"
           onclick={cancelMerge}
-          class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-slate-50"
+          class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
+            text-heading transition-colors hover:bg-slate-50"
         >
           Batal
         </button>
@@ -413,7 +431,8 @@
   {:else if activeStep === 3 && resultBytes}
     <div class="space-y-5">
       <div
-        class="flex items-center gap-2.5 rounded-[10px] border border-emerald-200 bg-emerald-50 p-3.5"
+        class="flex items-center gap-2.5 rounded-[10px] border border-emerald-200 bg-emerald-50
+          p-3.5"
       >
         <CheckCircleSolid width={20} height={20} class="shrink-0 text-emerald-600" />
         <p class="text-sm font-semibold text-emerald-900">
@@ -423,12 +442,15 @@
 
       <div class="space-y-3.5 rounded-xl border border-border bg-white p-5 text-sm">
         <div class="flex flex-col gap-1.5">
-          <label for="output-filename" class="text-sm font-medium text-slate-600">Nama file</label>
+          <label for="output-filename" class="text-sm font-medium text-slate-600">
+            Nama file
+          </label>
           <input
             id="output-filename"
             type="text"
             bind:value={outputFilename}
-            class="w-full rounded-lg border border-border bg-surface px-3 py-3 text-base text-heading focus:border-brand-500 focus:outline-none"
+            class="w-full rounded-lg border border-border bg-surface px-3 py-3 text-base
+              text-heading focus:border-brand-500 focus:outline-none"
           />
         </div>
         <div class="flex items-center justify-between">
@@ -437,7 +459,9 @@
         </div>
         <div class="flex items-center justify-between">
           <span class="text-body">Ukuran</span>
-          <span class="font-semibold text-heading">{formatFileSize(resultBytes.byteLength)}</span>
+          <span class="font-semibold text-heading">
+            {formatFileSize(resultBytes.byteLength)}
+          </span>
         </div>
       </div>
     </div>
@@ -449,19 +473,24 @@
         type="button"
         disabled={files.length < 2}
         onclick={goToArrangeStep}
-        class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-[#f1f5f9] disabled:text-muted"
+        class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white
+          transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-[#f1f5f9]
+          disabled:text-muted"
       >
         Lanjut: atur urutan &rarr;
       </button>
     {:else if activeStep === 1}
       <div
-        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3 pb-5"
+        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3
+          pb-5"
       >
         <button
           type="button"
           disabled={readyItems.length < 2 || hasLoading || hasError}
           onclick={startMerge}
-          class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-[#f1f5f9] disabled:text-muted"
+          class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white
+            transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-[#f1f5f9]
+            disabled:text-muted"
         >
           {#if hasLoading}
             Membaca file&hellip;
@@ -476,12 +505,14 @@
       </div>
     {:else if activeStep === 3}
       <div
-        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3 pb-5"
+        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3
+          pb-5"
       >
         <button
           type="button"
           onclick={handleDownload}
-          class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-600"
+          class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3
+            text-sm font-medium text-white transition-colors hover:bg-brand-600"
         >
           <DownloadOutline width={18} height={18} />
           Unduh PDF
@@ -490,14 +521,16 @@
           <button
             type="button"
             onclick={resetAll}
-            class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
+            class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
+              text-heading transition-colors hover:bg-surface"
           >
             Ulangi misi
           </button>
           <!-- eslint-disable svelte/no-navigation-without-resolve -->
           <a
             href={`${resolve('/')}#tools`}
-            class="flex items-center justify-center rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
+            class="flex items-center justify-center rounded-lg border border-border-soft bg-white
+              px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
           >
             Misi lain
           </a>

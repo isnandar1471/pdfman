@@ -50,7 +50,8 @@
   tabindex="0"
   aria-label={title}
   class={[
-    'flex min-h-75 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-5 text-center transition-colors',
+    `flex min-h-75 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl
+    border-2 border-dashed p-5 text-center transition-colors`,
     dragging && 'border-brand-500 bg-brand-100',
     !dragging && 'border-[#a5b4fc] bg-[#eef2ff] hover:border-brand-500 hover:bg-brand-100'
   ]}

@@ -9,7 +9,9 @@
 
 <div class="flex flex-col gap-2.5">
   <div class="flex items-center justify-between">
-    <span class="text-xs font-medium text-body">Langkah {active + 1} dari {steps.length}</span>
+    <span class="text-xs font-medium text-body">
+      Langkah {active + 1} dari {steps.length}
+    </span>
     <span class="text-sm font-semibold text-heading">{steps[active]}</span>
   </div>
 

@@ -9,7 +9,7 @@
     class="mb-2 inline-flex items-center gap-2 transition-opacity hover:opacity-80"
   >
     <Logo size={20} />
-    <span class=" font-display text-sm font-bold text-heading">PDFman</span>
+    <span class="font-display text-sm font-bold text-heading">PDFman</span>
   </a>
 
   <p class="mb-4 text-sm text-body">Pahlawan PDF yang bekerja 100% di browsermu.</p>

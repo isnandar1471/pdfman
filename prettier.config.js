@@ -5,7 +5,12 @@ const config = {
   singleQuote: true,
   trailingComma: 'none',
   printWidth: 100,
-  plugins: ['prettier-plugin-svelte', 'prettier-plugin-tailwindcss'],
+  plugins: [
+    'prettier-plugin-svelte',
+    'prettier-plugin-classnames',
+    'prettier-plugin-tailwindcss',
+    'prettier-plugin-merge'
+  ],
   overrides: [{ files: '*.svelte', options: { parser: 'svelte' } }],
   tailwindStylesheet: './src/routes/layout.css'
 };

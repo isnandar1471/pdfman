@@ -81,7 +81,8 @@
   {#each tools as tool (tool.id)}
     <a
       href={resolve(tool.href)}
-      class="flex items-center gap-3.5 rounded-xl border border-border bg-white px-4 py-4 shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-shadow hover:shadow-md"
+      class="flex items-center gap-3.5 rounded-xl border border-border bg-white px-4 py-4
+        shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-shadow hover:shadow-md"
     >
       <!-- Icon badge -->
       <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-icon-bg">
@@ -133,7 +134,8 @@
   <!-- Button secondary -->
   <a
     href={resolve('/about')}
-    class="flex w-full items-center justify-center rounded-lg border border-border-soft bg-white px-5 py-3 text-sm font-medium text-heading transition-colors hover:bg-gray-50"
+    class="flex w-full items-center justify-center rounded-lg border border-border-soft bg-white
+      px-5 py-3 text-sm font-medium text-heading transition-colors hover:bg-gray-50"
   >
     Ungkap rahasia kekuatannya →
   </a>
