@@ -10,6 +10,7 @@
     type SplitMode,
     type SplitOutputFile
   } from '#lib/pdf/split.ts';
+  import { recordToolUsage } from '#lib/utils/recent-tools.ts';
   import { resolve } from '$app/paths';
   import {
     CheckCircleSolid,
@@ -195,6 +196,7 @@
       if (outputs.length === 1) {
         singleFileName = outputs[0].filename;
       }
+      recordToolUsage('split');
       activeStep = 3;
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {

@@ -17,6 +17,7 @@
     type PdfFileItem
   } from '#lib/pdf/merge.ts';
   import { resolve } from '$app/paths';
+  import { recordToolUsage } from '#lib/utils/recent-tools.ts';
 
   const steps = ['Pilih file', 'Atur urutan', 'Proses', 'Unduh'];
 
@@ -130,6 +131,7 @@
 
       resultBytes = result.bytes;
       resultTotalPages = result.totalPages;
+      recordToolUsage('merge');
       activeStep = 3;
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {

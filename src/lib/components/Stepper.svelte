@@ -13,10 +13,7 @@
     <span class="text-sm font-semibold text-heading">{steps[active]}</span>
   </div>
 
-  <ol
-    class="grid gap-1.5"
-    style="grid-template-columns: repeat({steps.length}, minmax(0, 1fr));"
-  >
+  <ol class="grid gap-1.5" style="grid-template-columns: repeat({steps.length}, minmax(0, 1fr));">
     {#each steps as label, i (label)}
       <li class="flex flex-col gap-2.5" aria-current={i === active ? 'step' : undefined}>
         <span

@@ -11,6 +11,7 @@
   import AppHeader from '#lib/components/AppHeader.svelte';
   import AppFooter from '#lib/components/AppFooter.svelte';
   import { tools } from '#lib/data/tools.ts';
+  import RecentToolsSection from '#lib/components/RecentToolsSection.svelte';
 
   const ethics = [
     {
@@ -65,6 +66,8 @@
     Gratis, tanpa akun, dan file-mu tak pernah meninggalkan perangkatmu.
   </p>
 </section>
+
+<RecentToolsSection />
 
 <!-- Tools -->
 <section id="tools" class="flex flex-col gap-3 px-5 py-10">
