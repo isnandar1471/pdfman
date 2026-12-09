@@ -101,6 +101,7 @@
           <span class="shrink-0 text-muted">{formatFileSize(file.size)}</span>
           <button
             type="button"
+            class="cursor-pointer"
             aria-label="Hapus {file.name}"
             onclick={(event) => removeAt(event, i)}
           >

@@ -37,7 +37,8 @@
         <span class="font-display text-sm font-semibold text-heading">PDFman</span>
       </a>
       <button
-        class="flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-100"
+        class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full
+          hover:bg-gray-100"
         aria-label="Tutup menu"
         onclick={() => (drawerOpen = false)}
       >
@@ -47,8 +48,8 @@
 
     <nav class="flex flex-1 flex-col overflow-y-auto px-4 py-2">
       <button
-        class="flex w-full items-center justify-between px-2 py-3 text-sm font-semibold
-          text-heading"
+        class="flex w-full cursor-pointer items-center justify-between px-2 py-3 text-sm
+          font-semibold text-heading"
         onclick={() => (toolsExpanded = !toolsExpanded)}
       >
         Kekuatan
@@ -102,7 +103,7 @@
       <div class="flex items-center justify-between px-2 py-3">
         <span class="text-sm font-semibold text-heading">Mode gelap</span>
         <button
-          class="relative h-6 w-11 rounded-full bg-gray-200 transition-colors"
+          class="relative h-6 w-11 cursor-pointer rounded-full bg-gray-200 transition-colors"
           role="switch"
           aria-checked="false"
           aria-label="Ubah mode gelap"
@@ -125,13 +126,14 @@
 
   <div class="flex items-center gap-3">
     <button
-      class="flex h-8 w-8 items-center justify-center rounded-full border border-border"
+      class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border
+        border-border"
       aria-label="Ubah mode gelap"
     >
       <MoonOutline width={18} height={18} class="text-heading" />
     </button>
     <button
-      class="flex h-8 w-8 items-center justify-center"
+      class="flex h-8 w-8 cursor-pointer items-center justify-center"
       aria-label="Buka menu"
       onclick={() => (drawerOpen = true)}
     >

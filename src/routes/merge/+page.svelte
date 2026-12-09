@@ -261,8 +261,8 @@
         </p>
         <button
           type="button"
-          class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
-            text-heading transition-colors hover:bg-surface"
+          class="cursor-pointer rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm
+            font-medium text-heading transition-colors hover:bg-surface"
           onclick={() => addInput?.click()}
         >
           + Tambah
@@ -319,8 +319,8 @@
                 type="button"
                 aria-label="Naikkan {item.name}"
                 disabled={i === 0}
-                class="flex h-8 w-8 items-center justify-center rounded-lg border border-border
-                  text-body transition-colors hover:bg-surface hover:text-heading
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border
+                  border-border text-body transition-colors hover:bg-surface hover:text-heading
                   disabled:cursor-not-allowed disabled:opacity-40"
                 onclick={() => moveItem(i, -1)}
               >
@@ -330,8 +330,8 @@
                 type="button"
                 aria-label="Turunkan {item.name}"
                 disabled={i === items.length - 1}
-                class="flex h-8 w-8 items-center justify-center rounded-lg border border-border
-                  text-body transition-colors hover:bg-surface hover:text-heading
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border
+                  border-border text-body transition-colors hover:bg-surface hover:text-heading
                   disabled:cursor-not-allowed disabled:opacity-40"
                 onclick={() => moveItem(i, 1)}
               >
@@ -340,7 +340,7 @@
               <button
                 type="button"
                 aria-label="Hapus {item.name}"
-                class="flex h-8 w-8 items-center justify-center rounded-lg text-body
+                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-body
                   transition-colors hover:bg-red-50 hover:text-red-600"
                 onclick={() => removeItem(item.id)}
               >
@@ -393,8 +393,8 @@
         <button
           type="button"
           onclick={() => (activeStep = 1)}
-          class="rounded-lg border border-border-soft bg-white px-4 py-2 text-sm font-medium
-            text-heading transition-colors hover:bg-slate-50"
+          class="cursor-pointer rounded-lg border border-border-soft bg-white px-4 py-2 text-sm
+            font-medium text-heading transition-colors hover:bg-slate-50"
         >
           &larr; Kembali ke daftar file
         </button>
@@ -421,8 +421,8 @@
         <button
           type="button"
           onclick={cancelMerge}
-          class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
-            text-heading transition-colors hover:bg-slate-50"
+          class="cursor-pointer rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm
+            font-medium text-heading transition-colors hover:bg-slate-50"
         >
           Batal
         </button>
@@ -473,9 +473,9 @@
         type="button"
         disabled={files.length < 2}
         onclick={goToArrangeStep}
-        class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white
-          transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-[#f1f5f9]
-          disabled:text-muted"
+        class="w-full cursor-pointer rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium
+          text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed
+          disabled:bg-[#f1f5f9] disabled:text-muted"
       >
         Lanjut: atur urutan &rarr;
       </button>
@@ -488,9 +488,9 @@
           type="button"
           disabled={readyItems.length < 2 || hasLoading || hasError}
           onclick={startMerge}
-          class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white
-            transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-[#f1f5f9]
-            disabled:text-muted"
+          class="w-full cursor-pointer rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium
+            text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed
+            disabled:bg-[#f1f5f9] disabled:text-muted"
         >
           {#if hasLoading}
             Membaca file&hellip;
@@ -511,8 +511,9 @@
         <button
           type="button"
           onclick={handleDownload}
-          class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3
-            text-sm font-medium text-white transition-colors hover:bg-brand-600"
+          class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg
+            bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors
+            hover:bg-brand-600"
         >
           <DownloadOutline width={18} height={18} />
           Unduh PDF
@@ -521,8 +522,8 @@
           <button
             type="button"
             onclick={resetAll}
-            class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
-              text-heading transition-colors hover:bg-surface"
+            class="cursor-pointer rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm
+              font-medium text-heading transition-colors hover:bg-surface"
           >
             Ulangi misi
           </button>

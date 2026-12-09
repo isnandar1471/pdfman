@@ -359,7 +359,7 @@
         <button
           type="button"
           onclick={() => replaceInput?.click()}
-          class="shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium text-brand-500
+          class="shrink-0 cursor-pointer rounded-lg px-3.5 py-2 text-sm font-medium text-brand-500
             transition-colors hover:bg-white"
         >
           Ganti
@@ -393,7 +393,7 @@
               type="button"
               onclick={() => switchMode('extract')}
               class={[
-                'py-2.5 text-sm font-medium transition-colors',
+                'cursor-pointer py-2.5 text-sm font-medium transition-colors',
                 mode === 'extract' && 'bg-brand-500 text-white',
                 mode !== 'extract' && 'bg-white text-slate-600 hover:bg-surface hover:text-heading'
               ]}
@@ -404,7 +404,7 @@
               type="button"
               onclick={() => switchMode('range')}
               class={[
-                'py-2.5 text-sm font-medium transition-colors',
+                'cursor-pointer py-2.5 text-sm font-medium transition-colors',
                 mode === 'range' && 'bg-brand-500 text-white',
                 mode !== 'range' && 'bg-white text-slate-600 hover:bg-surface hover:text-heading'
               ]}
@@ -415,7 +415,7 @@
               type="button"
               onclick={() => switchMode('per-page')}
               class={[
-                'py-2.5 text-sm font-medium transition-colors',
+                'cursor-pointer py-2.5 text-sm font-medium transition-colors',
                 mode === 'per-page' && 'bg-brand-500 text-white',
                 mode !== 'per-page' && 'bg-white text-slate-600 hover:bg-surface hover:text-heading'
               ]}
@@ -459,8 +459,8 @@
             <button
               type="button"
               onclick={toggleSelectAll}
-              class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
-                text-heading transition-colors hover:bg-surface"
+              class="cursor-pointer rounded-lg border border-border-soft bg-white px-3.5 py-2
+                text-sm font-medium text-heading transition-colors hover:bg-surface"
             >
               {allSelected ? 'Batal pilih' : 'Pilih semua'}
             </button>
@@ -487,7 +487,7 @@
                 onclick={() => togglePage(page)}
                 class={[
                   'group flex flex-col gap-1.5 text-left',
-                  mode === 'range' && 'cursor-default opacity-80'
+                  mode === 'range' ? 'cursor-default opacity-80' : 'cursor-pointer'
                 ]}
               >
                 <div
@@ -554,8 +554,8 @@
         <button
           type="button"
           onclick={() => (activeStep = 1)}
-          class="rounded-lg border border-border-soft bg-white px-4 py-2 text-sm font-medium
-            text-heading transition-colors hover:bg-slate-50"
+          class="cursor-pointer rounded-lg border border-border-soft bg-white px-4 py-2 text-sm
+            font-medium text-heading transition-colors hover:bg-slate-50"
         >
           &larr; Kembali ke pilihan halaman
         </button>
@@ -582,8 +582,8 @@
         <button
           type="button"
           onclick={cancelSplit}
-          class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
-            text-heading transition-colors hover:bg-slate-50"
+          class="cursor-pointer rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm
+            font-medium text-heading transition-colors hover:bg-slate-50"
         >
           Batal
         </button>
@@ -643,9 +643,9 @@
               <button
                 type="button"
                 onclick={() => downloadSingleOutput(item)}
-                class="flex shrink-0 items-center gap-1.5 rounded-lg border border-border-soft
-                  bg-white px-3.5 py-2 text-sm font-medium text-heading transition-colors
-                  hover:bg-surface"
+                class="flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border
+                  border-border-soft bg-white px-3.5 py-2 text-sm font-medium text-heading
+                  transition-colors hover:bg-surface"
               >
                 <DownloadOutline width={14} height={14} />
                 Unduh
@@ -662,8 +662,8 @@
       <button
         type="button"
         onclick={goToSelectStep}
-        class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white
-          transition-colors hover:bg-brand-600"
+        class="w-full cursor-pointer rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium
+          text-white transition-colors hover:bg-brand-600"
       >
         Lanjut: pilih halaman &rarr;
       </button>
@@ -676,9 +676,9 @@
           type="button"
           disabled={!canSubmitSplit}
           onclick={startSplit}
-          class="w-full rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white
-            transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:bg-[#f1f5f9]
-            disabled:text-muted"
+          class="w-full cursor-pointer rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium
+            text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed
+            disabled:bg-[#f1f5f9] disabled:text-muted"
         >
           {splitButtonLabel}
         </button>
@@ -698,8 +698,9 @@
             outputs.length === 1
               ? downloadSingleOutput(outputs[0], singleFileName)
               : downloadAllOutputs()}
-          class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3
-            text-sm font-medium text-white transition-colors hover:bg-brand-600"
+          class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg
+            bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors
+            hover:bg-brand-600"
         >
           <DownloadOutline width={18} height={18} />
           {outputs.length === 1 ? 'Unduh PDF' : `Unduh semua (${outputs.length} file)`}
@@ -708,8 +709,8 @@
           <button
             type="button"
             onclick={resetAll}
-            class="rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm font-medium
-              text-heading transition-colors hover:bg-surface"
+            class="cursor-pointer rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm
+              font-medium text-heading transition-colors hover:bg-surface"
           >
             Ulangi misi
           </button>
