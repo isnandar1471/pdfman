@@ -1,11 +1,16 @@
-import { tools, type ToolMeta } from '#lib/data/tools.ts';
+import { tools, type ToolId, type ToolMeta } from '#lib/data/tools.ts';
 import { browser } from '$app/env';
 
 const STORAGE_KEY = 'pdfman:recent-tools';
 const MAX_RECENT_ITEMS = 6;
+const VALID_TOOL_IDS = new Set<string>(tools.map((t) => t.id));
+
+function isToolId(value: unknown): value is ToolId {
+  return typeof value === 'string' && VALID_TOOL_IDS.has(value);
+}
 
 export interface RecentToolRecord {
-  id: string;
+  id: ToolId;
   usedAt: number;
 }
 
@@ -25,7 +30,7 @@ export function readRecentTools(): RecentToolRecord[] {
       (item): item is RecentToolRecord =>
         typeof item === 'object' &&
         item !== null &&
-        typeof (item as RecentToolRecord).id === 'string' &&
+        isToolId((item as RecentToolRecord).id) &&
         typeof (item as RecentToolRecord).usedAt === 'number'
     );
   } catch {
@@ -33,10 +38,9 @@ export function readRecentTools(): RecentToolRecord[] {
   }
 }
 
-export function recordToolUsage(toolId: string): void {
+export function recordToolUsage(toolId: ToolId): void {
   if (!browser) return;
-  const exists = tools.some((t) => t.id === toolId);
-  if (!exists) return;
+  if (!isToolId(toolId)) return;
 
   try {
     const current = readRecentTools().filter((item) => item.id !== toolId);
@@ -72,7 +76,7 @@ export function formatRelativeTimeId(timestamp: number, now = Date.now()): strin
 
 export function getRecentToolItem(now = Date.now()): RecentToolItem[] {
   const records = readRecentTools();
-  const toolMap = new Map(tools.map((t) => [t.id, t]));
+  const toolMap = new Map<ToolId, ToolMeta>(tools.map((t) => [t.id, t]));
 
   return records
     .map((record) => {

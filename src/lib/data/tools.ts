@@ -19,7 +19,7 @@ export interface ToolMeta {
   icon: IconComponent;
 }
 
-export const tools: ToolMeta[] = [
+export const tools = [
   {
     id: 'merge',
     title: 'Gabungkan PDF',
@@ -68,4 +68,6 @@ export const tools: ToolMeta[] = [
     soon: true,
     icon: FileCirclePlusOutline
   }
-] as const;
+] as const satisfies readonly ToolMeta[];
+
+export type ToolId = (typeof tools)[number]['id'];
