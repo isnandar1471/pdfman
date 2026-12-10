@@ -23,7 +23,7 @@ export const tools = [
   {
     id: 'merge',
     title: 'Gabungkan PDF',
-    desc: 'Gabungkan beberapa PDF.',
+    desc: 'Gabungkan beberapa file PDF menjadi satu dokumen.',
     href: '/merge',
     soon: false,
     icon: ExpandOutline
