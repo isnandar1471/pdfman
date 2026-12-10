@@ -1,6 +1,6 @@
 <script lang="ts">
   import { formatFileSize } from '#lib/pdf/merge.ts';
-  import { FileCirclePlusOutline, TrashBinOutline } from 'flowbite-svelte-icons';
+  import { FileCirclePlusOutline, TrashBinOutline, UploadOutline } from 'flowbite-svelte-icons';
 
   interface Props {
     title?: string;
@@ -9,6 +9,10 @@
     accept?: string;
     multiple?: boolean;
     files?: File[];
+    hintPlacement?: 'above' | 'below';
+    showDivider?: boolean;
+    icon?: 'file-plus' | 'upload';
+    dropTitle?: string;
     onFiles?: (files: File[]) => void;
   }
 
@@ -19,11 +23,32 @@
     accept = 'application/pdf,.pdf',
     multiple = true,
     files = $bindable([]),
+    hintPlacement = 'above',
+    showDivider = false,
+    icon = 'file-plus',
+    dropTitle,
     onFiles
   }: Props = $props();
 
   let dragging = $state(false);
   let input: HTMLInputElement;
+  let dragCount = $state(0);
+
+  const showDropState = $derived(dragging && !!dropTitle);
+
+  function handleDragOver(event: DragEvent) {
+    event.preventDefault();
+    dragging = true;
+    const items = event.dataTransfer?.items;
+    dragCount = items ? Array.from(items).filter((item) => item.kind === 'file').length : 0;
+  }
+
+  function handleDragLeave(event: DragEvent) {
+    // dragleave juga terpicu saat kursor pindah ke elemen anak; abaikan kasus itu
+    const related = event.relatedTarget as Node | null;
+    if (related && (event.currentTarget as HTMLElement).contains(related)) return;
+    dragging = false;
+  }
 
   function addFiles(list: FileList | null) {
     if (!list?.length) return;
@@ -51,8 +76,9 @@
   aria-label={title}
   class={[
     `flex min-h-75 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl
-    border-2 border-dashed p-5 text-center transition-colors`,
-    dragging && 'border-brand-500 bg-brand-100',
+    border-2 p-5 text-center transition-colors`,
+    showDropState ? 'border-solid border-brand-500 bg-[#e0e7ff]' : 'border-dashed',
+    dragging && !showDropState && 'border-brand-500 bg-brand-100',
     !dragging && 'border-[#a5b4fc] bg-[#eef2ff] hover:border-brand-500 hover:bg-brand-100'
   ]}
   onclick={() => input.click()}
@@ -62,23 +88,47 @@
       input.click();
     }
   }}
-  ondragover={(event) => {
-    event.preventDefault();
-    dragging = true;
-  }}
-  ondragleave={() => (dragging = false)}
+  ondragover={handleDragOver}
+  ondragleave={handleDragLeave}
   ondrop={handleDrop}
 >
-  <div class="flex h-13 w-13 items-center justify-center rounded-full bg-[#e0e7ff]">
-    <FileCirclePlusOutline size="lg" class="text-brand-500" />
+  <div
+    class={[
+      'flex h-13 w-13 items-center justify-center rounded-full',
+      showDropState ? 'bg-[#c7d2fe]' : 'bg-[#e0e7ff]'
+    ]}
+  >
+    {#if icon === 'upload'}
+      <UploadOutline size="lg" class="text-brand-500" />
+    {:else}
+      <FileCirclePlusOutline size="lg" class="text-brand-500" />
+    {/if}
   </div>
 
-  <p class="font-display text-lg font-semibold text-heading">{title}</p>
-  <p class="text-sm text-body">{hint}</p>
+  {#if showDropState}
+    <p class="font-display text-lg font-semibold text-heading">{dropTitle}</p>
+    {#if dragCount > 0}
+      <p class="text-sm text-body">{dragCount} file PDF siap ditambahkan</p>
+    {/if}
+  {:else}
+    <p class="font-display text-lg font-semibold text-heading">{title}</p>
 
-  <span class="mt-1 rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white">
-    {buttonLabel}
-  </span>
+    {#if hintPlacement === 'above'}
+      <p class="text-sm text-body">{hint}</p>
+    {/if}
+
+    {#if showDivider}
+      <p class="text-sm text-body">atau</p>
+    {/if}
+
+    <span class="mt-1 rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium text-white">
+      {buttonLabel}
+    </span>
+
+    {#if hintPlacement === 'below'}
+      <p class="mt-1 text-sm text-body">{hint}</p>
+    {/if}
+  {/if}
 
   <input
     bind:this={input}
@@ -97,7 +147,7 @@
       {#each files as file, i (i)}
         <li class="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs">
           <FileCirclePlusOutline width={16} height={16} class="shrink-0 text-brand-500" />
-          <span class="min-w-0 flex-1 truncate text-heading">{file.name}</span>
+          <span class="min-w-0 flex-1 truncate text-heading" title={file.name}>{file.name}</span>
           <span class="shrink-0 text-muted">{formatFileSize(file.size)}</span>
           <button
             type="button"
