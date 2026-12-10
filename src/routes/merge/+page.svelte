@@ -18,7 +18,9 @@
   } from '#lib/pdf/merge.ts';
   import { resolve } from '$app/paths';
   import { recordToolUsage } from '#lib/utils/recent-tools.ts';
+  import { getToolById } from '#lib/data/tools.ts';
 
+  const tool = getToolById('merge');
   const steps = ['Pilih file', 'Atur urutan', 'Proses', 'Unduh'];
 
   let activeStep = $state(0);
@@ -237,12 +239,12 @@
 </script>
 
 <svelte:head>
-  <title>Merge PDF - PDFman</title>
+  <title>{tool.title} - PDFman</title>
 </svelte:head>
 
 <ToolPageLayout
-  title="Merge PDF"
-  description="Gabungkan beberapa file PDF menjadi satu dokumen."
+  title={tool.title}
+  description={tool.desc}
   {steps}
   {activeStep}
   showPrivacyNote={activeStep === 0}

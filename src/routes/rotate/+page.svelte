@@ -1,3 +1,9 @@
+<script lang="ts">
+  import { getToolById } from '#lib/data/tools.ts';
+
+  const tool = getToolById('rotate');
+</script>
+
 <svelte:head>
-  <title>Rotate PDF - PDFman</title>
+  <title>{tool.title} - PDFman</title>
 </svelte:head>

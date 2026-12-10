@@ -30,7 +30,7 @@ export const tools = [
   },
   {
     id: 'split',
-    title: 'Split PDF',
+    title: 'Pisahkan PDF',
     desc: 'Pisahkan halaman PDF.',
     href: '/split',
     soon: false,
@@ -38,7 +38,7 @@ export const tools = [
   },
   {
     id: 'rotate',
-    title: 'Rotate PDF',
+    title: 'Putar PDF',
     desc: 'Putar halaman PDF.',
     href: '/rotate',
     soon: true,
@@ -71,3 +71,12 @@ export const tools = [
 ] as const satisfies readonly ToolMeta[];
 
 export type ToolId = (typeof tools)[number]['id'];
+
+const toolById = Object.fromEntries(tools.map((tool) => [tool.id, tool])) as Record<
+  ToolId,
+  ToolMeta
+>;
+
+export function getToolById(id: ToolId): ToolMeta {
+  return toolById[id];
+}

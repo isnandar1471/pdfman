@@ -1,6 +1,7 @@
 <script lang="ts">
   import FileDropzone from '#lib/components/FileDropzone.svelte';
   import ToolPageLayout from '#lib/components/ToolPageLayout.svelte';
+  import { getToolById } from '#lib/data/tools.ts';
   import { downloadPdfBytes, formatFileSize, inspectPdfFile } from '#lib/pdf/merge.ts';
   import {
     formatPageSelection,
@@ -19,6 +20,7 @@
     ShieldCheckOutline
   } from 'flowbite-svelte-icons';
 
+  const tool = getToolById('split');
   const steps = ['Pilih file', 'Pilih halaman', 'Proses', 'Unduh'];
 
   let activeStep = $state(0);
@@ -332,8 +334,8 @@
 </svelte:head>
 
 <ToolPageLayout
-  title="Split PDF"
-  description="Pisahkan halaman PDF menjadi beberapa file."
+  title={tool.title}
+  description={tool.desc}
   {steps}
   {activeStep}
   showPrivacyNote={activeStep === 0}
