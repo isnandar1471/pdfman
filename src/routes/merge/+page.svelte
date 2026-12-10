@@ -1,6 +1,18 @@
 <script lang="ts">
+  import AppFooter from '#lib/components/AppFooter.svelte';
+  import AppHeader from '#lib/components/AppHeader.svelte';
+  import DragHandleIcon from '#lib/components/DragHandleIcon.svelte';
   import FileDropzone from '#lib/components/FileDropzone.svelte';
-  import ToolPageLayout from '#lib/components/ToolPageLayout.svelte';
+  import { getToolById } from '#lib/data/tools.ts';
+  import {
+    downloadPdfBytes,
+    formatFileSize,
+    inspectPdfFile,
+    mergePdfFiles,
+    type PdfFileItem
+  } from '#lib/pdf/merge.ts';
+  import { recordToolUsage } from '#lib/utils/recent-tools.ts';
+  import { resolve } from '$app/paths';
   import {
     ArrowDownOutline,
     ArrowUpOutline,
@@ -9,49 +21,77 @@
     ShieldCheckOutline,
     TrashBinOutline
   } from 'flowbite-svelte-icons';
-  import {
-    downloadPdfBytes,
-    formatFileSize,
-    inspectPdfFile,
-    mergePdfFiles,
-    type PdfFileItem
-  } from '#lib/pdf/merge.ts';
-  import { resolve } from '$app/paths';
-  import { recordToolUsage } from '#lib/utils/recent-tools.ts';
-  import { getToolById } from '#lib/data/tools.ts';
+
+  type Phase = 'empty' | 'workspace' | 'processing' | 'done';
 
   const tool = getToolById('merge');
-  const steps = ['Pilih file', 'Atur urutan', 'Proses', 'Unduh'];
+  const MIN_FILES = 2;
+  const DEFAULT_OUTPUT_FILENAME = 'gabungan-pdfman.pdf';
 
-  let activeStep = $state(0);
-  let files = $state<File[]>([]);
+  /* State utama */
+
+  let phase = $state<Phase>('empty');
   let items = $state<PdfFileItem[]>([]);
 
-  // State proses merge (Step 2)
+  /* State proses */
+
   let progressPercent = $state(0);
   let donePages = $state(0);
   let totalPages = $state(0);
   let mergeError = $state<string | null>(null);
   let abortController: AbortController | null = null;
 
-  // State hasil (Step 3)
+  /* State hasil */
+
   let resultBytes = $state<Uint8Array | null>(null);
   let resultTotalPages = $state(0);
-  let outputFilename = $state('gabungan-pdfman.pdf');
+  let outputFilename = $state(DEFAULT_OUTPUT_FILENAME);
 
-  // Input tersembunyi untuk tombol "+ Tambah" di Step 1
+  /* State UI */
+
   let addInput = $state<HTMLInputElement>();
+  let dragIndex = $state<number | null>(null); // baris yang sedang di-drag (reorder)
+  let fileDragOver = $state(false); // file dari luar sedang di-drag ke atas daftar
+  let idCounter = 0;
 
+  /* Turunan */
+
+  const isLocked = $derived(phase === 'processing');
   const readyItems = $derived(items.filter((item) => item.status === 'ready'));
-  const hasLoading = $derived(items.some((item) => item.status === 'loading'));
+  const loadingCount = $derived(items.filter((item) => item.status === 'loading').length);
+  const hasLoading = $derived(loadingCount > 0);
   const hasError = $derived(items.some((item) => item.status === 'error'));
   const sumPages = $derived(items.reduce((sum, item) => sum + (item.pageCount ?? 0), 0));
   const sumSize = $derived(items.reduce((sum, item) => sum + item.size, 0));
+  const canMerge = $derived(
+    phase === 'workspace' && readyItems.length >= MIN_FILES && !hasLoading && !hasError
+  );
 
-  async function loadPdfItems(newFiles: File[], append = false) {
-    const startIndex = append ? items.length : 0;
-    const mapped: PdfFileItem[] = newFiles.map((file, i) => ({
-      id: `${Date.now()}-${startIndex + i}-${file.name}`,
+  const listHeading = $derived.by(() => {
+    if (isLocked) return `Menggabungkan ${items.length} file…`;
+    if (hasLoading) return `${items.length} file · PDFman memeriksa ${loadingCount} file…`;
+    if (items.length < MIN_FILES) return `${items.length} file · tambah minimal 1 lagi`;
+    if (hasError) return `${items.length} file · ada file yang gagal dibaca`;
+    return `${items.length} file siap digabung`;
+  });
+
+  const finalFilename = $derived.by(() => {
+    const clean = outputFilename.trim() || DEFAULT_OUTPUT_FILENAME;
+    return clean.toLowerCase().endsWith('.pdf') ? clean : `${clean}.pdf`;
+  });
+
+  /* File */
+
+  function isPdf(file: File) {
+    return file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  }
+
+  async function addFiles(newFiles: File[]) {
+    const pdfs = newFiles.filter(isPdf);
+    if (!pdfs.length || isLocked) return;
+
+    const mapped: PdfFileItem[] = pdfs.map((file) => ({
+      id: `${Date.now()}-${idCounter++}-${file.name}`,
       file,
       name: file.name,
       size: file.size,
@@ -59,7 +99,9 @@
       status: 'loading'
     }));
 
-    items = append ? [...items, ...mapped] : mapped;
+    items = [...items, ...mapped];
+    mergeError = null;
+    phase = 'workspace';
 
     await Promise.all(
       mapped.map(async (entry) => {
@@ -71,46 +113,93 @@
         } catch (err) {
           const message = err instanceof Error ? err.message : 'PDFman gagal membaca file ini.';
           items = items.map((it) =>
-            it.id === entry.id ? { ...it, status: 'error', error: message } : it
+            it.id === entry.id
+              ? {
+                  ...it,
+                  status: 'error',
+                  error: message
+                }
+              : it
           );
         }
       })
     );
   }
 
-  async function goToArrangeStep() {
-    if (files.length < 2) return;
-    activeStep = 1;
-    await loadPdfItems(files, false);
-  }
-
-  function handleAddMoreFiles(fileList: FileList | null) {
-    if (!fileList?.length) return;
-    const picked = Array.from(fileList);
-    files = [...files, ...picked];
-    void loadPdfItems(picked, true);
-  }
-
-  function moveItem(index: number, direction: -1 | 1) {
-    const target = index + direction;
-    if (target < 0 || target >= items.length) return;
+  function moveItem(from: number, to: number) {
+    if (isLocked || from === to || to < 0 || to >= items.length) return;
     const next = [...items];
-    [next[index], next[target]] = [next[target], next[index]];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
     items = next;
   }
 
   function removeItem(id: string) {
+    if (isLocked) return;
+
     items = items.filter((item) => item.id !== id);
-    files = items.map((item) => item.file);
-    if (items.length === 0) {
-      activeStep = 0;
+    if (items.length === 0) resetAll();
+  }
+
+  /* Drag & drop: reorder baris (desktop) */
+
+  function handleRowDragStart(event: DragEvent, index: number) {
+    if (isLocked) {
+      event.preventDefault();
+      return;
+    }
+
+    dragIndex = index;
+    if (event.dataTransfer) {
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', items[index].id); // wajib untuk Firefox
     }
   }
 
-  async function startMerge() {
-    if (readyItems.length < 2 || hasLoading || hasError) return;
+  function handleRowDragOver(event: DragEvent, index: number) {
+    if (dragIndex === null) return; // bukan reorder -> biar ditangani daftar (drop file)
+    event.preventDefault();
+    if (dragIndex !== index) {
+      moveItem(dragIndex, index);
+      dragIndex = index;
+    }
+  }
 
-    activeStep = 2;
+  function handleRowDragEnd() {
+    dragIndex = null;
+  }
+
+  /* Drag & drop: file dari luar ke daftar */
+  function isFileDrag(event: DragEvent) {
+    return event.dataTransfer?.types.includes('Files') ?? false;
+  }
+
+  function handleListDragOver(event: DragEvent) {
+    if (dragIndex !== null || isLocked || !isFileDrag(event)) return;
+    event.preventDefault();
+    fileDragOver = true;
+  }
+
+  function handleListDragLeave(event: DragEvent) {
+    const related = event.relatedTarget as Node | null;
+    if (!related || !(event.currentTarget as HTMLElement).contains(related)) {
+      fileDragOver = false;
+    }
+  }
+
+  function handleListDrop(event: DragEvent) {
+    event.preventDefault();
+    fileDragOver = false;
+    if (dragIndex !== null) return; // ini drop hasil reorder
+    void addFiles(Array.from(event.dataTransfer?.files ?? []));
+  }
+
+  /* Proses merge */
+
+  async function startMerge() {
+    if (!canMerge) return;
+
+    phase = 'processing';
     progressPercent = 0;
     donePages = 0;
     totalPages = sumPages;
@@ -134,12 +223,10 @@
       resultBytes = result.bytes;
       resultTotalPages = result.totalPages;
       recordToolUsage('merge');
-      activeStep = 3;
+      phase = 'done';
     } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') {
-        activeStep = 1;
-        return;
-      }
+      phase = 'workspace';
+      if (err instanceof DOMException && err.name === 'AbortError') return;
       mergeError =
         err instanceof Error
           ? err.message
@@ -153,16 +240,22 @@
     abortController?.abort();
   }
 
+  /* Hasil */
+
   function handleDownload() {
     if (!resultBytes) return;
-    const cleanName = outputFilename.trim() || 'gabungan-pdfman.pdf';
-    const finalName = cleanName.toLowerCase().endsWith('.pdf') ? cleanName : `${cleanName}.pdf`;
-    downloadPdfBytes(resultBytes, finalName);
+    downloadPdfBytes(resultBytes, finalFilename);
+  }
+
+  function backToWorkspace() {
+    resultBytes = null;
+    resultTotalPages = 0;
+    phase = 'workspace';
   }
 
   function resetAll() {
-    activeStep = 0;
-    files = [];
+    abortController?.abort();
+    phase = 'empty';
     items = [];
     resultBytes = null;
     resultTotalPages = 0;
@@ -170,376 +263,382 @@
     donePages = 0;
     totalPages = 0;
     mergeError = null;
+    outputFilename = DEFAULT_OUTPUT_FILENAME;
   }
-
-  /*** MOCK DATA ***/
-
-  // function createMockFile(name: string, sizeBytes: number): File {
-  // 	// Isi byte dummy secukupnya; untuk tampilan UI kita hanya butuh objek File yang valid
-  // 	const file = new File(['%PDF-1.4 mock'], name, { type: 'application/pdf' });
-  // 	// Override getter `size` agar formatFileSize() menampilkan ukuran sesuai desain (misal 1,4 MB)
-  // 	Object.defineProperty(file, 'size', { value: sizeBytes });
-  // 	return file;
-  // }
-
-  // function createMockItems(): PdfFileItem[] {
-  // 	const mocks = [
-  // 		{ name: 'laporan-q1.pdf', size: 1_400_000, pageCount: 8, status: 'ready' as const },
-  // 		{ name: 'laporan-q2.pdf', size: 1_900_000, pageCount: 10, status: 'ready' as const },
-  // 		{ name: 'lampiran.pdf', size: 900_000, pageCount: 6, status: 'ready' as const }
-  // 		// Contoh jika ingin test tampilan loading atau error per item:
-  // 		// { name: 'rusak.pdf', size: 320_000, pageCount: null, status: 'error' as const, error: 'File bukan PDF yang valid atau rusak.' }
-  // 	];
-
-  // 	return mocks.map((m, i) => ({
-  // 		id: `mock-${i}-${m.name}`,
-  // 		file: createMockFile(m.name, m.size),
-  // 		name: m.name,
-  // 		size: m.size,
-  // 		pageCount: m.pageCount,
-  // 		status: m.status,
-  // 		error: 'error' in m && typeof m.error === 'string' ? m.error : undefined
-  // 	}));
-  // }
-  // // Ganti ke null kalau mau test alur normal dari Step 0, atau isi 1 / 2 / 3
-  // const DEV_FORCE_STEP: number | null = 1;
-
-  // onMount(() => {
-  // 	if (!dev) return;
-  // 	const params = new URLSearchParams(window.location.search);
-  // 	const stepParam = params.get('step');
-  // 	const targetStep = stepParam !== null ? Number(stepParam) : DEV_FORCE_STEP;
-  // 	if (targetStep === null || Number.isNaN(targetStep)) return;
-  // 	if (targetStep === 1) {
-  // 		const mockItems = createMockItems();
-  // 		items = mockItems;
-  // 		files = mockItems.map((m) => m.file);
-  // 		activeStep = 1;
-  // 	} else if (targetStep === 2) {
-  // 		const mockItems = createMockItems();
-  // 		items = mockItems;
-  // 		files = mockItems.map((m) => m.file);
-  // 		progressPercent = 62;
-  // 		donePages = 15;
-  // 		totalPages = 24;
-  // 		mergeError = params.has('error') ? 'File dilindungi password dan belum bisa digabung.' : null;
-  // 		activeStep = 2;
-  // 	} else if (targetStep === 3) {
-  // 		const mockItems = createMockItems();
-  // 		items = mockItems;
-  // 		files = mockItems.map((m) => m.file);
-  // 		resultBytes = new Uint8Array(16); // cukup non-null agar blok {#if activeStep === 3 && resultBytes} tampil
-  // 		resultTotalPages = 24;
-  // 		outputFilename = 'gabungan-pdfman.pdf';
-  // 		activeStep = 3;
-  // 	}
-  // });
-
-  /*** MOCK DATA ***/
 </script>
+
+{#snippet spinner(sizeClass: string)}
+  <span
+    class="inline-block {sizeClass} shrink-0 animate-spin rounded-full border-2 border-current
+      border-t-transparent"
+    aria-hidden="true"
+  >
+  </span>
+{/snippet}
+
+{#snippet privacyNote()}
+  <p class="flex items-start gap-2 text-xs text-body">
+    <ShieldCheckOutline width={14} height={14} class="mt-px shrink-0 text-[#047857]" />
+    <span>PDFman bekerja di perangkatmu. Tak ada yang diupload.</span>
+  </p>
+{/snippet}
 
 <svelte:head>
   <title>{tool.title} - PDFman</title>
 </svelte:head>
 
-<ToolPageLayout
-  title={tool.title}
-  description={tool.desc}
-  {steps}
-  {activeStep}
-  showPrivacyNote={activeStep === 0}
->
-  {#if activeStep === 0}
-    <FileDropzone bind:files />
-  {:else if activeStep === 1}
-    <div class="space-y-5">
-      <div class="flex items-center justify-between">
-        <p class="font-display text-lg font-semibold text-heading">
-          {#if hasLoading}
-            Memeriksa {items.length} file&hellip;
-          {:else}
-            {items.length} file siap beraksi
-          {/if}
-        </p>
-        <button
-          type="button"
-          class="cursor-pointer rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm
-            font-medium text-heading transition-colors hover:bg-surface"
-          onclick={() => addInput?.click()}
-        >
-          + Tambah
-        </button>
-        <input
-          bind:this={addInput}
-          type="file"
-          accept="application/pdf,.pdf"
-          multiple
-          class="hidden"
-          onchange={(event) => {
-            handleAddMoreFiles(event.currentTarget.files);
-            event.currentTarget.value = '';
-          }}
-        />
-      </div>
+<AppHeader />
 
-      <ul class="space-y-2.5">
-        {#each items as item, i (item.id)}
-          <li class="flex items-center gap-3 rounded-[10px] border border-border bg-white p-3">
-            <span
-              class="flex h-9 w-7 shrink-0 items-center justify-center rounded-md bg-rose-50
-                text-[8px] font-bold text-rose-700"
-            >
-              PDF
-            </span>
+<main class="mx-auto w-full max-w-md px-5 pt-5 pb-10 md:max-w-6xl md:px-8 md:pt-12 md:pb-24">
+  <!-- Header halaman -->
+  <nav aria-label="Breadcrumb" class="mb-2 text-xs text-heading md:mb-4 md:text-sm">
+    <a href={resolve('/')} class="hover:text-brand-500">Markas</a>
+    <span class="mx-1.5">/</span>
+    <span>{tool.title}</span>
+  </nav>
+  <h1
+    class="font-display text-[30px] leading-9 font-bold tracking-tight text-heading md:text-5xl
+      md:leading-tight"
+  >
+    {tool.title}
+  </h1>
+  <p class="mt-2 text-base text-body md:text-lg">{tool.desc}</p>
 
-            <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-semibold text-heading">
-                {item.name}
-              </p>
-              {#if item.status === 'loading'}
-                <p class="mt-0.5 flex items-center gap-1.5 text-xs text-body">
-                  <span
-                    class="inline-block h-3 w-3 shrink-0 animate-spin rounded-full border-2
-                      border-brand-500 border-t-transparent"
-                    aria-hidden="true"
-                  ></span>
-                  <span>
-                    {formatFileSize(item.size)} &middot; Membaca file&hellip;
-                  </span>
-                </p>
-              {:else if item.status === 'error'}
-                <p class="mt-0.5 text-xs text-red-600">{item.error}</p>
-              {:else}
-                <p class="mt-0.5 text-xs text-body">
-                  {item.pageCount} hal &middot; {formatFileSize(item.size)}
-                </p>
-              {/if}
-            </div>
-
-            <div class="flex shrink-0 items-center gap-1">
-              <button
-                type="button"
-                aria-label="Naikkan {item.name}"
-                disabled={i === 0}
-                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border
-                  border-border text-body transition-colors hover:bg-surface hover:text-heading
-                  disabled:cursor-not-allowed disabled:opacity-40"
-                onclick={() => moveItem(i, -1)}
-              >
-                <ArrowUpOutline width={14} height={14} />
-              </button>
-              <button
-                type="button"
-                aria-label="Turunkan {item.name}"
-                disabled={i === items.length - 1}
-                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border
-                  border-border text-body transition-colors hover:bg-surface hover:text-heading
-                  disabled:cursor-not-allowed disabled:opacity-40"
-                onclick={() => moveItem(i, 1)}
-              >
-                <ArrowDownOutline width={14} height={14} />
-              </button>
-              <button
-                type="button"
-                aria-label="Hapus {item.name}"
-                class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-body
-                  transition-colors hover:bg-red-50 hover:text-red-600"
-                onclick={() => removeItem(item.id)}
-              >
-                <TrashBinOutline width={18} height={18} />
-              </button>
-            </div>
-          </li>
-        {/each}
-      </ul>
-
-      <p class="text-sm text-body">
-        {#if hasLoading}
-          PDFman sedang memeriksa file di perangkatmu.
-        {:else}
-          Gunakan tombol panah untuk mengubah urutan file.
-        {/if}
-      </p>
-
-      <div class="space-y-3.5 rounded-xl border border-border bg-white p-5 text-sm">
-        <div class="flex items-center justify-between">
-          <span class="text-body">Jumlah file</span>
-          <span class="font-semibold text-heading">{items.length}</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-body">Total halaman</span>
-          <span class="font-semibold text-heading">
-            {#if hasLoading}
-              Menghitung&hellip;
-            {:else}
-              {sumPages}
-            {/if}
-          </span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-body">Total ukuran</span>
-          <span class="font-semibold text-heading">
-            {formatFileSize(sumSize)}
-          </span>
-        </div>
-      </div>
-    </div>
-  {:else if activeStep === 2}
-    <div
-      class="flex min-h-90 flex-col items-center justify-center gap-4 rounded-2xl border
-        border-border bg-surface p-5 text-center"
-    >
-      {#if mergeError}
-        <p class="font-display text-xl font-bold text-red-600">Misi gagal dijalankan</p>
-        <p class="text-sm text-body">{mergeError}</p>
-        <button
-          type="button"
-          onclick={() => (activeStep = 1)}
-          class="cursor-pointer rounded-lg border border-border-soft bg-white px-4 py-2 text-sm
-            font-medium text-heading transition-colors hover:bg-slate-50"
-        >
-          &larr; Kembali ke daftar file
-        </button>
-      {:else}
-        <span
-          class="h-12 w-12 animate-spin rounded-full border-[5px] border-brand-500
-            border-t-transparent"
-          aria-hidden="true"
-        ></span>
-        <p class="font-display text-xl font-bold text-heading">PDFman sedang beraksi&hellip;</p>
-
-        <div class="h-2.5 w-full overflow-hidden rounded bg-[#e0e7ff]">
-          <div
-            class="h-full rounded bg-brand-500 transition-[width] duration-200"
-            style="width: {progressPercent}%;"
-          ></div>
-        </div>
-
-        <p class="text-sm font-medium text-slate-600">
-          {progressPercent}% &middot; Halaman {donePages} dari {totalPages}
-        </p>
-        <p class="text-xs text-body">PDFman bekerja di perangkatmu.</p>
-
-        <button
-          type="button"
-          onclick={cancelMerge}
-          class="cursor-pointer rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm
-            font-medium text-heading transition-colors hover:bg-slate-50"
-        >
-          Batal
-        </button>
-      {/if}
-    </div>
-  {:else if activeStep === 3 && resultBytes}
-    <div class="space-y-5">
+  <div class="mt-6 md:mt-9">
+    {#if phase === 'empty'}
+      <!-- 1. Kosong -->
+      <FileDropzone
+        hint="Bisa pilih beberapa file sekaligus · Hanya format PDF"
+        hintPlacement="below"
+        showDivider
+        icon="upload"
+        dropTitle="Lepaskan, PDFman siap menangkap!"
+        onFiles={(picked: File[]) => void addFiles(picked)}
+      />
+      <div class="mt-5">{@render privacyNote()}</div>
+    {:else if phase === 'done' && resultBytes}
+      <!-- 3. Selesai -->
       <div
-        class="flex items-center gap-2.5 rounded-[10px] border border-emerald-200 bg-emerald-50
-          p-3.5"
+        class="flex items-start gap-2.5 rounded-[10px] border border-emerald-200 bg-emerald-50 p-4"
       >
         <CheckCircleSolid width={20} height={20} class="shrink-0 text-emerald-600" />
-        <p class="text-sm font-semibold text-emerald-900">
-          Misi selesai! {readyItems.length} file berhasil disatukan.
+        <p class="text-sm font-semibold wrap-anywhere text-emerald-900">
+          Misi selesai! {readyItems.length} file disatukan menjadi {finalFilename} ({resultTotalPages}
+          halaman).
         </p>
       </div>
 
-      <div class="space-y-3.5 rounded-xl border border-border bg-white p-5 text-sm">
-        <div class="flex flex-col gap-1.5">
-          <label for="output-filename" class="text-sm font-medium text-slate-600">
-            Nama file
-          </label>
-          <input
-            id="output-filename"
-            type="text"
-            bind:value={outputFilename}
-            class="w-full rounded-lg border border-border bg-surface px-3 py-3 text-base
-              text-heading focus:border-brand-500 focus:outline-none"
-          />
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-body">Halaman</span>
-          <span class="font-semibold text-heading">{resultTotalPages}</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-body">Ukuran</span>
-          <span class="font-semibold text-heading">
-            {formatFileSize(resultBytes.byteLength)}
-          </span>
-        </div>
-      </div>
-    </div>
-  {/if}
+      <div
+        class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_340px] md:items-start
+          md:gap-8"
+      >
+        <aside
+          class="rounded-xl border border-border bg-white p-5 md:sticky md:top-6 md:order-2 md:p-6"
+        >
+          <h2 class="font-display text-lg font-semibold text-heading md:text-xl">File hasil</h2>
 
-  {#snippet actions()}
-    {#if activeStep === 0 && files.length > 0}
-      <button
-        type="button"
-        disabled={files.length < 2}
-        onclick={goToArrangeStep}
-        class="w-full cursor-pointer rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium
-          text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed
-          disabled:bg-[#f1f5f9] disabled:text-muted"
-      >
-        Lanjut: atur urutan &rarr;
-      </button>
-    {:else if activeStep === 1}
-      <div
-        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3
-          pb-5"
-      >
-        <button
-          type="button"
-          disabled={readyItems.length < 2 || hasLoading || hasError}
-          onclick={startMerge}
-          class="w-full cursor-pointer rounded-lg bg-brand-500 px-5 py-3 text-sm font-medium
-            text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed
-            disabled:bg-[#f1f5f9] disabled:text-muted"
-        >
-          {#if hasLoading}
-            Membaca file&hellip;
-          {:else}
-            Gabungkan PDF ({readyItems.length} file)
-          {/if}
-        </button>
-        <p class="flex items-center justify-center gap-2 text-xs text-body">
-          <ShieldCheckOutline width={14} height={14} class="shrink-0 text-[#047857]" />
-          <span>PDFman bekerja di perangkatmu. Tak ada yang diupload.</span>
-        </p>
+          <div class="mt-4 flex flex-col gap-1.5">
+            <label for="output-filename" class="text-sm font-medium text-slate-600">
+              Nama file
+            </label>
+            <input
+              id="output-filename"
+              bind:value={outputFilename}
+              type="text"
+              class="w-full rounded-lg border border-border bg-surface px-3 py-3 text-sm
+                text-heading focus:border-brand-500 focus:outline-none"
+            />
+          </div>
+
+          <dl class="mt-4 space-y-3.5 text-sm">
+            <div class="flex items-center justify-between">
+              <dt class="text-body">Halaman</dt>
+              <dd class="font-semibold text-heading">{resultTotalPages}</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-body">Ukuran</dt>
+              <dd class="font-semibold text-heading">{formatFileSize(resultBytes.byteLength)}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-5 flex flex-col gap-3 border-t border-border pt-5">
+            <button
+              type="button"
+              onclick={handleDownload}
+              class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg
+                bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors
+                hover:bg-brand-600"
+            >
+              <DownloadOutline width={18} height={18} />
+              Unduh PDF
+            </button>
+            <button
+              type="button"
+              onclick={backToWorkspace}
+              class="w-full cursor-pointer rounded-lg border border-border-soft bg-white px-5 py-3
+                text-sm font-medium text-heading transition-colors hover:bg-surface"
+            >
+              Ubah pengaturan
+            </button>
+
+            <button
+              type="button"
+              onclick={resetAll}
+              class="w-full cursor-pointer py-3 text-sm font-medium text-brand-500
+                hover:text-brand-600"
+            >
+              Mulai baru
+            </button>
+          </div>
+        </aside>
+
+        <section class="md:order-1">
+          <h2 class="font-display text-lg font-semibold text-heading md:text-xl">Urutan file</h2>
+          <ol class="mt-4 space-y-2.5">
+            {#each readyItems as item, i (item.id)}
+              <li
+                class="flex items-center gap-3 rounded-[10px] border border-border bg-white px-4
+                  py-3 text-sm"
+              >
+                <span class="w-4 shrink-0 text-body">{i + 1}</span>
+                <span class="min-w-0 flex-1 truncate font-medium text-heading" title={item.name}>
+                  {item.name}
+                </span>
+                <span class="shrink-0 text-body">{item.pageCount} halaman</span>
+              </li>
+            {/each}
+          </ol>
+        </section>
       </div>
-    {:else if activeStep === 3}
+    {:else}
+      <!-- 2. Workspace (2a memuat, 2b guard, 2c memproses) -->
       <div
-        class="sticky bottom-0 -mx-5 flex flex-col gap-2.5 border-t border-border bg-white px-5 pt-3
-          pb-5"
+        class="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_340px] md:items-start md:gap-8"
       >
-        <button
-          type="button"
-          onclick={handleDownload}
-          class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg
-            bg-brand-500 px-5 py-3 text-sm font-medium text-white transition-colors
-            hover:bg-brand-600"
-        >
-          <DownloadOutline width={18} height={18} />
-          Unduh PDF
-        </button>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onclick={resetAll}
-            class="cursor-pointer rounded-lg border border-border-soft bg-white px-3.5 py-2 text-sm
-              font-medium text-heading transition-colors hover:bg-surface"
+        <section>
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <h2 class="font-display text-lg font-semibold text-heading md:text-xl">
+              {listHeading}
+            </h2>
+            <button
+              type="button"
+              disabled={isLocked}
+              onclick={() => addInput?.click()}
+              class="shrink-0 cursor-pointer rounded-lg border border-border-soft bg-white px-3.5
+                py-2 text-sm font-medium text-heading transition-colors hover:bg-surface
+                disabled:cursor-not-allowed disabled:border-transparent disabled:bg-[#f1f5f9]
+                disabled:text-muted"
+            >
+              + Tambah<span class="hidden md:inline"> file</span>
+            </button>
+            <input
+              bind:this={addInput}
+              type="file"
+              accept="application/pdf,.pdf"
+              multiple
+              class="hidden"
+              onchange={(event) => {
+                void addFiles(Array.from(event.currentTarget.files ?? []));
+                event.currentTarget.value = '';
+              }}
+            />
+          </div>
+
+          <ul
+            class={[
+              'space-y-3 rounded-xl transition',
+              fileDragOver &&
+                'bg-brand-50 outline-2 outline-offset-4 outline-brand-500 outline-dashed'
+            ]}
+            ondragover={handleListDragOver}
+            ondragleave={handleListDragLeave}
+            ondrop={handleListDrop}
           >
-            Ulangi misi
-          </button>
-          <!-- eslint-disable svelte/no-navigation-without-resolve -->
-          <a
-            href={`${resolve('/')}#tools`}
-            class="flex items-center justify-center rounded-lg border border-border-soft bg-white
-              px-3.5 py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
-          >
-            Misi lain
-          </a>
-          <!-- eslint-enable svelte/no-navigation-without-resolve -->
-        </div>
+            {#each items as item, i (item.id)}
+              <li
+                draggable={isLocked ? 'false' : 'true'}
+                ondragstart={(event) => handleRowDragStart(event, i)}
+                ondragover={(event) => handleRowDragOver(event, i)}
+                ondragend={handleRowDragEnd}
+                class={[
+                  `flex items-center gap-3 rounded-[10px] border p-3 transition md:gap-4 md:px-5
+                  md:py-4`,
+                  dragIndex === i
+                    ? 'border-brand-500 bg-brand-50 shadow-lg ring-1 ring-brand-500'
+                    : 'border-border bg-white',
+                  !isLocked && 'md:cursor-grab',
+                  isLocked && 'opacity-50'
+                ]}
+              >
+                <!-- Handle drag (desktop) -->
+
+                <DragHandleIcon class="hidden h-4 w-4 shrink-0 text-muted md:block" />
+                <span class="hidden w-3 shrink-0 text-sm text-body md:block">{i + 1}</span>
+
+                <span
+                  class="flex h-10 w-8 shrink-0 items-center justify-center rounded-md bg-rose-50
+                    text-[8px] font-bold text-rose-700"
+                >
+                  PDF
+                </span>
+
+                <div class="min-w-0 flex-1">
+                  <p
+                    class="truncate text-sm font-semibold text-heading md:text-base"
+                    title={item.name}
+                  >
+                    {item.name}
+                  </p>
+                  {#if item.status === 'loading'}
+                    <p class="mt-0.5 flex items-center gap-1.5 text-xs text-body md:text-sm">
+                      <span class="text-brand-500">{@render spinner('h-3 w-3')}</span>
+                      {formatFileSize(item.size)} · Membaca file…
+                    </p>
+                  {:else if item.status === 'error'}
+                    <p class="mt-0.5 text-xs text-red-600 md:text-sm">{item.error}</p>
+                  {:else}
+                    <p class="mt-0.5 text-xs text-body md:text-sm">
+                      {item.pageCount} halaman · {formatFileSize(item.size)}
+                    </p>
+                  {/if}
+                </div>
+
+                <!-- Panah urutan (mobile) -->
+                <div class="flex shrink-0 items-center gap-1 md:hidden">
+                  <button
+                    type="button"
+                    aria-label="Naikkan {item.name}"
+                    disabled={isLocked || i === 0}
+                    onclick={() => moveItem(i, i - 1)}
+                    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border
+                      border-border text-heading transition-colors hover:bg-surface
+                      disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ArrowUpOutline width={14} height={14} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Turunkan {item.name}"
+                    disabled={isLocked || i === items.length - 1}
+                    onclick={() => moveItem(i, i + 1)}
+                    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border
+                      border-border text-heading transition-colors hover:bg-surface
+                      disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ArrowDownOutline width={14} height={14} />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  aria-label="Hapus {item.name}"
+                  disabled={isLocked}
+                  onclick={() => removeItem(item.id)}
+                  class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg
+                    text-body transition-colors hover:bg-red-50 hover:text-red-600
+                    disabled:cursor-not-allowed disabled:hover:bg-transparent
+                    disabled:hover:text-body"
+                >
+                  <TrashBinOutline width={18} height={18} />
+                </button>
+              </li>
+            {/each}
+          </ul>
+
+          <p class="mt-4 text-sm text-body">
+            {#if isLocked}
+              Daftar dikunci selama proses · Halaman {donePages} dari {totalPages}
+            {:else if hasLoading}
+              PDFman sedang memeriksa file di perangkatmu. Urutan sudah bisa diatur sambil menunggu.
+            {:else if items.length < MIN_FILES}
+              Tambahkan file lain lewat "+ Tambah file" atau drop langsung ke daftar ini.
+            {:else}
+              <span class="md:hidden">Gunakan tombol panah untuk mengubah urutan file.</span>
+              <span class="hidden md:inline">
+                Drag baris untuk mengubah urutan. Urutan dari atas ke bawah = urutan di PDF hasil.
+              </span>
+            {/if}
+          </p>
+        </section>
+
+        <!-- Kartu Ringkasan -->
+        <aside class="rounded-xl border border-border bg-white p-5 md:sticky md:top-6 md:p-6">
+          <h2 class="font-display text-lg font-semibold text-heading md:text-xl">Ringkasan</h2>
+
+          <dl class="mt-4 space-y-3.5 text-sm">
+            <div class="flex items-center justify-between">
+              <dt class="text-body">Jumlah file</dt>
+              <dd class="font-semibold text-heading">
+                {items.length}
+              </dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-body">Total halaman</dt>
+              <dd class="font-semibold text-heading">{hasLoading ? 'Menghitung…' : sumPages}</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-body">Total ukuran</dt>
+              <dd class="font-semibold text-heading">{formatFileSize(sumSize)}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-5 flex flex-col gap-3 border-t border-border pt-5">
+            <button
+              type="button"
+              disabled={!canMerge}
+              onclick={startMerge}
+              class={[
+                `flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm
+                font-medium transition-colors`,
+                isLocked
+                  ? 'cursor-wait bg-brand-500 text-white'
+                  : `cursor-pointer bg-brand-500 text-white hover:bg-brand-600
+                    disabled:cursor-not-allowed disabled:bg-[#f1f5f9] disabled:text-muted`
+              ]}
+            >
+              {#if isLocked}
+                {@render spinner('h-4 w-4')}
+                Menggabungkan… {progressPercent}%
+              {:else if hasLoading}
+                Membaca file…
+              {:else}
+                Gabungkan PDF
+              {/if}
+            </button>
+
+            {#if isLocked}
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#e0e7ff]">
+                <div
+                  class="h-full rounded-full bg-brand-500 transition-[width] duration-200"
+                  style="width: {progressPercent}%;"
+                ></div>
+              </div>
+              <button
+                type="button"
+                onclick={cancelMerge}
+                class="w-fit cursor-pointer rounded-lg border border-border-soft bg-white px-3.5
+                  py-2 text-sm font-medium text-heading transition-colors hover:bg-surface"
+              >
+                Batal
+              </button>
+            {:else if !hasLoading && items.length < MIN_FILES}
+              <p class="text-center text-xs text-body">Butuh minimal 2 file untuk digabung.</p>
+            {:else if hasError}
+              <p class="text-center text-xs text-red-600">
+                Hapus file yang gagal dibaca dulu sebelum menggabungkan.
+              </p>
+            {/if}
+
+            {#if mergeError}
+              <p class="rounded-lg bg-red-50 p-3 text-xs text-red-700">{mergeError}</p>
+            {/if}
+
+            {@render privacyNote()}
+          </div>
+        </aside>
       </div>
     {/if}
-  {/snippet}
-</ToolPageLayout>
+  </div>
+</main>
+
+<AppFooter />
