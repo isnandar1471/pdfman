@@ -1,3 +1,4 @@
+import { raceAbort, throwIfAborted } from '#lib/utils/abort.ts';
 import { PDFDocument } from 'pdf-lib';
 
 export type SplitMode = 'extract' | 'range' | 'per-page';
@@ -124,6 +125,8 @@ export function parsePageRanges(input: string, totalPages: number): number[][] |
 
 /**
  * Pisahkan halaman PDF sesuai mode ('extract', 'range', atau 'per-page').
+ * Mendukung pembatalan lewat AbortSignal: begitu dibatalkan,
+ * fungsi ini langsung gagal dengan AbortError.
  */
 export async function splitPdfFile(
   file: File,
@@ -131,10 +134,23 @@ export async function splitPdfFile(
   onProgress?: (progress: SplitProgress) => void,
   signal?: AbortSignal
 ): Promise<SplitOutputFile[]> {
-  if (signal?.aborted) throw new DOMException('Proses dibatalkan.', 'AbortError');
+  return raceAbort(runSplit(file, options, onProgress, signal), signal);
+}
+
+async function runSplit(
+  file: File,
+  options: SplitOptions,
+  onProgress?: (progress: SplitProgress) => void,
+  signal?: AbortSignal
+): Promise<SplitOutputFile[]> {
+  throwIfAborted(signal);
 
   const buffer = await file.arrayBuffer();
+  throwIfAborted(signal);
+
   const srcDoc = await PDFDocument.load(buffer);
+  throwIfAborted(signal);
+
   const totalSrcPages = srcDoc.getPageCount();
   const baseName = file.name.replace(/\.pdf$/i, '') || 'dokumen';
 
@@ -175,15 +191,15 @@ export async function splitPdfFile(
   let donePages = 0;
 
   for (const group of groups) {
-    if (signal?.aborted) throw new DOMException('Proses dibatalkan.', 'AbortError');
+    throwIfAborted(signal);
 
     const outDoc = await PDFDocument.create();
+
     const indices = group.pages.map((p) => p - 1);
     const copiedPages = await outDoc.copyPages(srcDoc, indices);
+    throwIfAborted(signal);
 
     for (const page of copiedPages) {
-      if (signal?.aborted) throw new DOMException('Proses dibatalkan.', 'AbortError');
-
       outDoc.addPage(page);
       donePages += 1;
       onProgress?.({
@@ -193,6 +209,8 @@ export async function splitPdfFile(
     }
 
     const bytes = await outDoc.save();
+    throwIfAborted(signal);
+
     outputs.push({
       filename: `${baseName}-${group.suffix}.pdf`,
       bytes,

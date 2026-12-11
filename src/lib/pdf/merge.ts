@@ -1,3 +1,4 @@
+import { raceAbort, throwIfAborted } from '#lib/utils/abort.ts';
 import { PDFDocument } from 'pdf-lib';
 
 export interface PdfFileItem {
@@ -56,9 +57,18 @@ export async function inspectPdfFile(file: File): Promise<number> {
 
 /**
  * Gabungkan daftar file PDF sesuai urutan array `items`.
- * Mendukung pembatalan lewat AbortSignal.
+ * Mendukung pembatalan lewat AbortSignal: begitu dibatalkan,
+ * fungsi ini langsung gagal dengan AbortError.
  */
 export async function mergePdfFiles(
+  items: PdfFileItem[],
+  onProgress?: (progress: MergeProgress) => void,
+  signal?: AbortSignal
+): Promise<MergeResult> {
+  return raceAbort(runMerge(items, onProgress, signal), signal);
+}
+
+async function runMerge(
   items: PdfFileItem[],
   onProgress?: (progress: MergeProgress) => void,
   signal?: AbortSignal
@@ -70,13 +80,18 @@ export async function mergePdfFiles(
   let donePages = 0;
 
   for (let i = 0; i < totalFiles; i++) {
-    if (signal?.aborted) throw new DOMException('Proses dibatalkan.', 'AbortError');
+    throwIfAborted(signal);
 
     const item = items[i];
     const buffer = await item.file.arrayBuffer();
+    throwIfAborted(signal);
+
     const srcDoc = await PDFDocument.load(buffer);
+    throwIfAborted(signal);
+
     const pageIndices = srcDoc.getPageIndices();
     const copiedPages = await mergedDoc.copyPages(srcDoc, pageIndices);
+    throwIfAborted(signal);
 
     for (const page of copiedPages) {
       mergedDoc.addPage(page);
@@ -91,9 +106,11 @@ export async function mergePdfFiles(
     });
   }
 
-  if (signal?.aborted) throw new DOMException('Proses dibatalkan.', 'AbortError');
+  throwIfAborted(signal);
 
   const bytes = await mergedDoc.save();
+  throwIfAborted(signal);
+
   return {
     bytes,
     totalPages: mergedDoc.getPageCount()
