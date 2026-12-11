@@ -18,6 +18,7 @@
     ArrowUpOutline,
     CheckCircleSolid,
     DownloadOutline,
+    PenOutline,
     ShieldCheckOutline,
     TrashBinOutline
   } from 'flowbite-svelte-icons';
@@ -388,13 +389,27 @@
             <label for="output-filename" class="text-sm font-medium text-slate-600">
               Nama file
             </label>
-            <input
-              id="output-filename"
-              bind:value={outputFilename}
-              type="text"
-              class="w-full rounded-lg border border-border bg-surface px-3 py-3 text-sm
-                text-heading focus:border-brand-500 focus:outline-none"
-            />
+            <div class="relative">
+              <input
+                id="output-filename"
+                bind:value={outputFilename}
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                onfocus={(event) => event.currentTarget.select()}
+                class="w-full rounded-lg border border-border-soft bg-white py-3 pr-10 pl-3 text-sm
+                  text-heading transition-colors hover:border-brand-500 focus:border-brand-500
+                  focus:ring-2 focus:ring-brand-500/20 focus:outline-none"
+              />
+              <PenOutline
+                width={16}
+                height={16}
+                class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted"
+              />
+            </div>
+            <p class="text-xs text-body">
+              Ubah nama sebelum mengunduh. ".pdf" ditambahkan otomatis.
+            </p>
           </div>
 
           <dl class="mt-4 space-y-3.5 text-sm">
