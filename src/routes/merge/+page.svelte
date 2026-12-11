@@ -515,7 +515,8 @@
                 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-[#f1f5f9]
                 disabled:text-muted"
             >
-              + Tambah<span class="hidden md:inline"> file</span>
+              <!-- eslint-disable-next-line svelte/no-useless-mustaches -->
+              + Tambah<span class="hidden md:inline">{' '}file</span>
             </button>
             <input
               bind:this={addInput}
