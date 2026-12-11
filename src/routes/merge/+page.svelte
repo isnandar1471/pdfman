@@ -21,6 +21,10 @@
     ShieldCheckOutline,
     TrashBinOutline
   } from 'flowbite-svelte-icons';
+  import type { PDFDocumentProxy } from 'pdfjs-dist';
+  import { openPdfForPreview } from '#lib/pdf/render.ts';
+  import { onDestroy } from 'svelte';
+  import PdfPageThumbnail from '#lib/components/PdfPageThumbnail.svelte';
 
   type Phase = 'empty' | 'workspace' | 'processing' | 'done';
 
@@ -46,6 +50,18 @@
   let resultBytes = $state<Uint8Array | null>(null);
   let resultTotalPages = $state(0);
   let outputFilename = $state(DEFAULT_OUTPUT_FILENAME);
+
+  /* State preview */
+
+  const PREVIEW_LIMIT = 8;
+  let previewDoc = $state.raw<PDFDocumentProxy | null>(null);
+  let previewError = $state<string | null>(null);
+  let showAllPages = $state(false);
+  let previewRequestId = 0;
+
+  const visiblePageCount = $derived(
+    showAllPages ? resultTotalPages : Math.min(PREVIEW_LIMIT, resultTotalPages)
+  );
 
   /* State UI */
 
@@ -224,6 +240,7 @@
       resultTotalPages = result.totalPages;
       recordToolUsage('merge');
       phase = 'done';
+      void loadPreview(result.bytes);
     } catch (err) {
       phase = 'workspace';
       if (err instanceof DOMException && err.name === 'AbortError') return;
@@ -242,18 +259,48 @@
 
   /* Hasil */
 
+  async function loadPreview(bytes: Uint8Array) {
+    const requestId = ++previewRequestId;
+    previewError = null;
+    try {
+      const doc = await openPdfForPreview(bytes);
+      // Abaikan hasil lama: pengguna sudah "Mulai baru", "Ubah pengaturan", atau menggabungkan ulang
+      if (requestId !== previewRequestId || phase !== 'done') {
+        void doc.loadingTask.destroy();
+        return;
+      }
+      previewDoc = doc;
+    } catch {
+      if (requestId === previewRequestId) {
+        previewError = 'Preview tidak bisa ditampilkan, tapi file hasil tetap bisa diunduh.';
+      }
+    }
+  }
+
+  function closePreview() {
+    previewRequestId++; // batalkan permintaan preview yang masih berjalan
+    void previewDoc?.loadingTask.destroy();
+    previewDoc = null;
+    previewError = null;
+    showAllPages = false;
+  }
+
+  onDestroy(closePreview);
+
   function handleDownload() {
     if (!resultBytes) return;
     downloadPdfBytes(resultBytes, finalFilename);
   }
 
   function backToWorkspace() {
+    closePreview();
     resultBytes = null;
     resultTotalPages = 0;
     phase = 'workspace';
   }
 
   function resetAll() {
+    closePreview();
     abortController?.abort();
     phase = 'empty';
     items = [];
@@ -393,21 +440,45 @@
         </aside>
 
         <section class="md:order-1">
-          <h2 class="font-display text-lg font-semibold text-heading md:text-xl">Urutan file</h2>
-          <ol class="mt-4 space-y-2.5">
-            {#each readyItems as item, i (item.id)}
-              <li
-                class="flex items-center gap-3 rounded-[10px] border border-border bg-white px-4
-                  py-3 text-sm"
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 class="font-display text-lg font-semibold text-heading md:text-xl">Preview</h2>
+            {#if previewDoc}
+              <p class="text-xs text-body md:text-sm">
+                Menampilkan {visiblePageCount} dari {resultTotalPages} halaman
+              </p>
+            {/if}
+          </div>
+
+          {#if previewError}
+            <p class="mt-4 rounded-lg bg-surface p-4 text-sm text-body">{previewError}</p>
+          {:else if previewDoc}
+            <div class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+              {#each { length: visiblePageCount }, i (i)}
+                <PdfPageThumbnail doc={previewDoc} pageNumber={i + 1} />
+              {/each}
+            </div>
+
+            {#if visiblePageCount < resultTotalPages}
+              <button
+                type="button"
+                onclick={() => (showAllPages = true)}
+                class="mt-5 w-full cursor-pointer rounded-lg border border-border-soft bg-white px-4
+                  py-2.5 text-sm font-medium text-heading transition-colors hover:bg-surface
+                  md:w-auto"
               >
-                <span class="w-4 shrink-0 text-body">{i + 1}</span>
-                <span class="min-w-0 flex-1 truncate font-medium text-heading" title={item.name}>
-                  {item.name}
-                </span>
-                <span class="shrink-0 text-body">{item.pageCount} halaman</span>
-              </li>
-            {/each}
-          </ol>
+                Tampilkan semua halaman
+              </button>
+            {/if}
+          {:else}
+            <!-- Skeleton saat pdf.js sedang dimuat -->
+            <div class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+              {#each { length: Math.min(PREVIEW_LIMIT, resultTotalPages) }, i (i)}
+                <div
+                  class="aspect-3/4 animate-pulse rounded-lg border border-border bg-surface"
+                ></div>
+              {/each}
+            </div>
+          {/if}
         </section>
       </div>
     {:else}
