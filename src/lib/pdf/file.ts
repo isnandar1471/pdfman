@@ -4,7 +4,7 @@ import { PDFDocument } from 'pdf-lib';
  * Baca jumlah halaman dari satu file PDF.
  * Melempar pesan error yang ramah jika file rusak atau terenkripsi.
  */
-export async function inspectPdfFile(file: File): Promise<number> {
+export async function readPdfPageCount(file: File): Promise<number> {
   try {
     const buffer = await file.arrayBuffer();
     const doc = await PDFDocument.load(buffer, {

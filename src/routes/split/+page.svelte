@@ -2,7 +2,7 @@
   import FileDropzone from '#lib/components/FileDropzone.svelte';
   import ToolPageLayout from '#lib/components/ToolPageLayout.svelte';
   import { getToolById } from '#lib/data/tools.ts';
-  import { downloadPdfBytes, inspectPdfFile } from '#lib/pdf/file.ts';
+  import { downloadPdfBytes, readPdfPageCount } from '#lib/pdf/file.ts';
   import {
     formatPageSelection,
     parsePageRanges,
@@ -84,7 +84,7 @@
     inputError = null;
 
     try {
-      const count = await inspectPdfFile(file);
+      const count = await readPdfPageCount(file);
       totalPages = count;
 
       // Default: pilih halaman 1 jika baru masuk, atau kosongkan agar user memilih

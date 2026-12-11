@@ -20,7 +20,7 @@
   import { openPdfForPreview } from '#lib/pdf/render.ts';
   import { onDestroy } from 'svelte';
   import PdfPageThumbnail from '#lib/components/PdfPageThumbnail.svelte';
-  import { downloadPdfBytes, inspectPdfFile } from '#lib/pdf/file.ts';
+  import { downloadPdfBytes, readPdfPageCount } from '#lib/pdf/file.ts';
   import { formatFileSize } from '#lib/utils/format.ts';
 
   type Phase = 'empty' | 'workspace' | 'processing' | 'done';
@@ -119,7 +119,7 @@
     await Promise.all(
       mapped.map(async (entry) => {
         try {
-          const pageCount = await inspectPdfFile(entry.file);
+          const pageCount = await readPdfPageCount(entry.file);
           items = items.map((it) =>
             it.id === entry.id ? { ...it, pageCount, status: 'ready' } : it
           );
