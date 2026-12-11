@@ -18,7 +18,7 @@
   } from 'flowbite-svelte-icons';
   import type { PDFDocumentProxy } from 'pdfjs-dist';
   import { openPdfForPreview } from '#lib/pdf/render.ts';
-  import { onDestroy } from 'svelte';
+  import { onDestroy, tick } from 'svelte';
   import PdfPageThumbnail from '#lib/components/PdfPageThumbnail.svelte';
   import { downloadPdfBytes, readPdfPageCount } from '#lib/pdf/file.ts';
   import { formatFileSize } from '#lib/utils/format.ts';
@@ -237,6 +237,8 @@
       resultTotalPages = result.totalPages;
       recordToolUsage('merge');
       phase = 'done';
+      await tick();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       void loadPreview(result.bytes);
     } catch (err) {
       phase = 'workspace';

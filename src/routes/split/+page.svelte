@@ -20,6 +20,7 @@
     DownloadOutline,
     ShieldCheckOutline
   } from 'flowbite-svelte-icons';
+  import { tick } from 'svelte';
 
   const tool = getToolById('split');
   const steps = ['Pilih file', 'Pilih halaman', 'Proses', 'Unduh'];
@@ -201,6 +202,8 @@
       }
       recordToolUsage('split');
       activeStep = 3;
+      await tick();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
         activeStep = 1;
