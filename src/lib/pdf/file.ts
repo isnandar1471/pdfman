@@ -16,7 +16,7 @@ export async function readPdfPageCount(file: File): Promise<number> {
     if (message.includes('encrypted')) {
       throw new Error('File ini terkunci password. PDFman belum bisa membukanya.', { cause: err });
     }
-    throw new Error('PDFman tidak bisa membaca file ini &mdash; bukan PDF yang valid atau rusak.', {
+    throw new Error('PDFman tidak bisa membaca file ini — bukan PDF yang valid atau rusak.', {
       cause: err
     });
   }
