@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatFileSize } from '#lib/pdf/merge.ts';
+  import { formatFileSize } from '#lib/utils/format.ts';
   import { FileCirclePlusOutline, TrashBinOutline, UploadOutline } from 'flowbite-svelte-icons';
 
   interface Props {

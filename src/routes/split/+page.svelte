@@ -2,7 +2,7 @@
   import FileDropzone from '#lib/components/FileDropzone.svelte';
   import ToolPageLayout from '#lib/components/ToolPageLayout.svelte';
   import { getToolById } from '#lib/data/tools.ts';
-  import { downloadPdfBytes, formatFileSize, inspectPdfFile } from '#lib/pdf/merge.ts';
+  import { downloadPdfBytes, inspectPdfFile } from '#lib/pdf/file.ts';
   import {
     formatPageSelection,
     parsePageRanges,
@@ -11,6 +11,7 @@
     type SplitMode,
     type SplitOutputFile
   } from '#lib/pdf/split.ts';
+  import { formatFileSize } from '#lib/utils/format.ts';
   import { recordToolUsage } from '#lib/utils/recent-tools.ts';
   import { resolve } from '$app/paths';
   import {

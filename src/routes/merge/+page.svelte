@@ -4,13 +4,7 @@
   import DragHandleIcon from '#lib/components/DragHandleIcon.svelte';
   import FileDropzone from '#lib/components/FileDropzone.svelte';
   import { getToolById } from '#lib/data/tools.ts';
-  import {
-    downloadPdfBytes,
-    formatFileSize,
-    inspectPdfFile,
-    mergePdfFiles,
-    type PdfFileItem
-  } from '#lib/pdf/merge.ts';
+  import { mergePdfFiles, type PdfFileItem } from '#lib/pdf/merge.ts';
   import { recordToolUsage } from '#lib/utils/recent-tools.ts';
   import { resolve } from '$app/paths';
   import {
@@ -26,6 +20,8 @@
   import { openPdfForPreview } from '#lib/pdf/render.ts';
   import { onDestroy } from 'svelte';
   import PdfPageThumbnail from '#lib/components/PdfPageThumbnail.svelte';
+  import { downloadPdfBytes, inspectPdfFile } from '#lib/pdf/file.ts';
+  import { formatFileSize } from '#lib/utils/format.ts';
 
   type Phase = 'empty' | 'workspace' | 'processing' | 'done';
 
