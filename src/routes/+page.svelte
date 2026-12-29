@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Button, Card, Badge, Heading, P } from 'flowbite-svelte';
   import {
     BanOutline,
     UserRemoveOutline,
@@ -44,45 +45,41 @@
   <Logo size={56} label="PDFman" />
 
   <!-- Badge -->
-  <div
-    class="flex items-center gap-1.5 rounded-full border border-[#a7f3d0] bg-[#ecfdf5] px-3 py-1.5"
+  <Badge
+    color="emerald"
+    border
+    rounded
+    class="gap-1.5 border-[#a7f3d0] bg-[#ecfdf5] px-3 py-1.5 text-[#047857]"
   >
-    <ShieldCheckOutline width={14} height={14} class="text-[#047857]" />
-    <span class="text-xs font-medium text-[#047857]">Diproses lokal di perangkatmu</span>
-  </div>
+    <ShieldCheckOutline width={14} height={14} />
+    Diproses lokal di perangkatmu
+  </Badge>
 
   <!-- Headline -->
-  <h1
-    class="text-[36px] leading-10.5 font-extrabold tracking-tight text-heading"
-    style="font-family: 'Plus Jakarta Sans', sans-serif;"
-  >
+  <Heading tag="h1" class="font-display text-[36px] leading-10.5 tracking-tight text-heading">
     Pahlawan untuk setiap
     <!-- "PDF-mu" berwarna brand -->
     <span class="text-brand-500">PDF-mu</span>
-  </h1>
+  </Heading>
 
   <!-- Subtitle -->
-  <p class="text-base leading-6 text-body">
+  <P align="center" class="leading-6 text-body">
     Gratis, tanpa akun, dan file-mu tak pernah meninggalkan perangkatmu.
-  </p>
+  </P>
 </section>
 
 <RecentToolsSection />
 
 <!-- Tools -->
 <section id="tools" class="flex flex-col gap-3 px-5 py-10">
-  <h2
-    class="mb-0 text-2xl font-bold text-heading"
-    style="font-family: 'Plus Jakarta Sans', sans-serif;"
-  >
-    Pilih kekuatanmu
-  </h2>
+  <Heading tag="h2" class="font-display text-2xl text-heading">Pilih kekuatanmu</Heading>
 
   {#each tools as tool (tool.id)}
-    <a
+    <Card
       href={resolve(tool.href)}
-      class="flex items-center gap-3.5 rounded-xl border border-border bg-white px-4 py-4
-        shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-shadow hover:shadow-md"
+      size="xl"
+      class="flex-row items-center gap-3.5 rounded-xl border-border p-4
+        shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-shadow hover:bg-white hover:shadow-md"
     >
       <!-- Icon badge -->
       <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-icon-bg">
@@ -94,11 +91,9 @@
         <div class="flex items-center gap-2">
           <span class="text-sm font-semibold text-heading">{tool.title}</span>
           {#if tool.soon}
-            <span
-              class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700"
-            >
+            <Badge color="amber" rounded class="px-2 text-[10px] font-semibold text-amber-700">
               Segera
-            </span>
+            </Badge>
           {/if}
         </div>
         <span class="text-sm text-body">{tool.desc}</span>
@@ -106,15 +101,13 @@
 
       <!-- Chevron -->
       <ChevronRightOutline width={18} height={18} class="text-muted" />
-    </a>
+    </Card>
   {/each}
 </section>
 
 <!-- Kode etik -->
 <section class="flex flex-col gap-6 bg-surface px-5 py-10">
-  <h2 class="text-2xl font-bold text-heading" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-    Kode etik PDFman
-  </h2>
+  <Heading tag="h2" class="font-display text-2xl text-heading">Kode etik PDFman</Heading>
 
   <div class="flex flex-col gap-6">
     {#each ethics as point (point.title)}
@@ -132,13 +125,13 @@
   </div>
 
   <!-- Button secondary -->
-  <a
+  <Button
     href={resolve('/about')}
-    class="flex w-full items-center justify-center rounded-lg border border-border-soft bg-white
-      px-5 py-3 text-sm font-medium text-heading transition-colors hover:bg-gray-50"
+    color="light"
+    class="w-full border-border-soft py-3 text-heading transition-colors hover:bg-gray-50"
   >
     Ungkap rahasia kekuatannya →
-  </a>
+  </Button>
 </section>
 
 <AppFooter />
