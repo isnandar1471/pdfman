@@ -19,7 +19,7 @@
 <Footer footerType="sitemap" class="border-t border-border bg-surface px-5 py-8">
   <FooterBrand
     href={resolve('/')}
-    aClass="mb-2 inline-flex  gap-2 transition-opacity hover:opacity-80"
+    aClass="mb-2 inline-flex gap-2 transition-opacity hover:opacity-80"
   >
     <Logo size={20} />
     <span class="font-display text-sm font-bold text-heading">PDFman</span>
