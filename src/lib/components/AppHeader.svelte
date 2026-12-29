@@ -1,13 +1,18 @@
 <script lang="ts">
   import {
+    Badge,
     CloseButton,
     Drawer,
     Drawerhead,
     Navbar,
     NavBrand,
+    SidebarDropdownWrapper,
+    SidebarGroup,
+    SidebarItem,
+    Toggle,
     ToolbarButton
   } from 'flowbite-svelte';
-  import { BarsOutline, ChevronDownOutline, MoonOutline } from 'flowbite-svelte-icons';
+  import { BarsOutline, MoonOutline } from 'flowbite-svelte-icons';
   import Logo from './Logo.svelte';
   import { tools } from '#lib/data/tools.ts';
   import { resolve } from '$app/paths';
@@ -43,72 +48,68 @@
     </Drawerhead>
 
     <nav class="flex flex-1 flex-col overflow-y-auto px-4 py-2">
-      <button
-        class="flex w-full cursor-pointer items-center justify-between px-2 py-3 text-sm
-          font-semibold text-heading"
-        onclick={() => (toolsExpanded = !toolsExpanded)}
-      >
-        Kekuatan
-        <ChevronDownOutline
-          class="text-body transition-transform duration-200"
-          style="transform: rotate({toolsExpanded ? 180 : 0}deg);"
-        />
-      </button>
-
-      {#if toolsExpanded}
-        <div class="mb-1 flex flex-col">
+      <SidebarGroup class="flex flex-col">
+        <SidebarDropdownWrapper
+          label="Kekuatan"
+          bind:isOpen={toolsExpanded}
+          aria-expanded={toolsExpanded}
+          classes={{
+            btn: 'cursor-pointer px-2 py-3 text-sm font-semibold text-heading hover:bg-transparent',
+            span: 'ms-0',
+            svg: 'text-body',
+            ul: 'mb-1 flex flex-col py-0'
+          }}
+        >
           {#each tools as tool (tool.id)}
-            <a
+            <SidebarItem
               href={resolve(tool.href)}
-              class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-body
-                hover:bg-surface hover:text-heading"
+              label={tool.title}
+              spanClass=""
+              aClass="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-body hover:bg-surface
+    hover:text-heading"
               onclick={() => (drawerOpen = false)}
             >
-              <tool.icon size="md" class="text-brand-500" />
-              {tool.title}
-              {#if tool.soon}
-                <span
-                  class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold
-                    text-amber-700"
-                >
-                  Segera
-                </span>
-              {/if}
-            </a>
+              {#snippet icon()}
+                <tool.icon size="md" class="text-brand-500" />
+              {/snippet}
+              {#snippet subtext()}
+                {#if tool.soon}
+                  <Badge
+                    color="amber"
+                    rounded
+                    class="ml-auto px-2 text-[10px] font-semibold text-amber-700"
+                  >
+                    Segera
+                  </Badge>
+                {/if}
+              {/snippet}
+            </SidebarItem>
           {/each}
-        </div>
-      {/if}
+        </SidebarDropdownWrapper>
 
-      <a
-        href={resolve('/how-it-works')}
-        class="flex items-center px-2 py-3 text-sm font-semibold text-heading hover:text-brand-500"
-        onclick={() => (drawerOpen = false)}
-      >
-        Cara Kerja
-      </a>
-      <a
-        href={resolve('/about')}
-        class="flex items-center px-2 py-3 text-sm font-semibold text-heading hover:text-brand-500"
-        onclick={() => (drawerOpen = false)}
-      >
-        Tentang
-      </a>
+        <SidebarItem
+          href={resolve('/how-it-works')}
+          label="Cara Kerja"
+          spanClass=""
+          class="flex items-center px-2 py-3 text-sm font-semibold text-heading
+            hover:text-brand-500"
+          onclick={() => (drawerOpen = false)}
+        />
+        <SidebarItem
+          href={resolve('/about')}
+          label="Tentang"
+          spanClass=""
+          class="flex items-center px-2 py-3 text-sm font-semibold text-heading
+            hover:text-brand-500"
+          onclick={() => (drawerOpen = false)}
+        />
+      </SidebarGroup>
 
       <div class="my-2 border-t border-border"></div>
 
       <div class="flex items-center justify-between px-2 py-3">
         <span class="text-sm font-semibold text-heading">Mode gelap</span>
-        <button
-          class="relative h-6 w-11 cursor-pointer rounded-full bg-gray-200 transition-colors"
-          role="switch"
-          aria-checked="false"
-          aria-label="Ubah mode gelap"
-        >
-          <span
-            class="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow
-              transition-transform"
-          ></span>
-        </button>
+        <Toggle disabled aria-label="Ubah mode gelap" classes={{ span: 'me-0' }} />
       </div>
     </nav>
   </Drawer>
