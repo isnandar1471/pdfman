@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Navbar, NavBrand, ToolbarButton } from 'flowbite-svelte';
   import {
     BarsOutline,
     ChevronDownOutline,
@@ -118,26 +119,28 @@
   </div>
 {/if}
 
-<header class="flex items-center justify-between border-b border-border bg-white px-5 py-3">
-  <a href={resolve('/')} class="flex items-center gap-2 transition-opacity hover:opacity-80">
-    <Logo size={30} />
-    <span class="font-display text-[17px] font-bold text-heading">PDFman</span>
-  </a>
+<header>
+  <Navbar fluid class="border-b border-border bg-white px-5 py-3 sm:px-5">
+    <NavBrand href={resolve('/')} class="gap-2 transition-opacity hover:opacity-80">
+      <Logo size={30} />
+      <span class="font-display text-[17px] font-bold text-heading">PDFman</span>
+    </NavBrand>
 
-  <div class="flex items-center gap-3">
-    <button
-      class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border
-        border-border"
-      aria-label="Ubah mode gelap"
-    >
-      <MoonOutline width={18} height={18} class="text-heading" />
-    </button>
-    <button
-      class="flex h-8 w-8 cursor-pointer items-center justify-center"
-      aria-label="Buka menu"
-      onclick={() => (drawerOpen = true)}
-    >
-      <BarsOutline width={24} height={24} class="text-heading" />
-    </button>
-  </div>
+    <div class="flex items-center gap-3">
+      <ToolbarButton
+        name="Ubah mode gelap"
+        class="-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border
+          border-border p-0"
+      >
+        <MoonOutline width={18} height={18} class="text-heading" />
+      </ToolbarButton>
+      <ToolbarButton
+        name="Buka menu"
+        class="m-0 flex h-8 w-8 cursor-pointer items-center justify-center p-0"
+        onclick={() => (drawerOpen = true)}
+      >
+        <BarsOutline width={24} height={24} class="text-heading" />
+      </ToolbarButton>
+    </div>
+  </Navbar>
 </header>
