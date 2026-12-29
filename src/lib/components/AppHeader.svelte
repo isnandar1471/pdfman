@@ -1,14 +1,15 @@
 <script lang="ts">
-  import { Navbar, NavBrand, ToolbarButton } from 'flowbite-svelte';
   import {
-    BarsOutline,
-    ChevronDownOutline,
-    CloseOutline,
-    MoonOutline
-  } from 'flowbite-svelte-icons';
+    CloseButton,
+    Drawer,
+    Drawerhead,
+    Navbar,
+    NavBrand,
+    ToolbarButton
+  } from 'flowbite-svelte';
+  import { BarsOutline, ChevronDownOutline, MoonOutline } from 'flowbite-svelte-icons';
   import Logo from './Logo.svelte';
   import { tools } from '#lib/data/tools.ts';
-  import { fade, fly } from 'svelte/transition';
   import { resolve } from '$app/paths';
 
   let drawerOpen = $state(false);
@@ -16,36 +17,30 @@
 </script>
 
 {#if drawerOpen}
-  <!-- svelte-ignore a11y_click_events_have_key_events -->
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div
-    class="fixed inset-0 z-40 bg-black/30"
-    transition:fade={{ duration: 200 }}
-    onclick={() => (drawerOpen = false)}
-  ></div>
-
-  <div
-    class="fixed top-0 right-0 z-50 flex h-full w-72 flex-col bg-white shadow-xl"
-    transition:fly={{ x: 300, duration: 250, opacity: 1 }}
+  <Drawer
+    bind:open={drawerOpen}
+    placement="right"
+    dismissable={false}
+    aria-label="Menu"
+    class="w-72 border-0 p-0 shadow-xl backdrop:bg-black/30"
   >
-    <div class="flex items-center justify-between border-b border-border px-5 py-3">
-      <a
+    <Drawerhead class="border-b border-border px-5 py-3">
+      <NavBrand
         href={resolve('/')}
-        class="flex items-center gap-2 transition-opacity hover:opacity-80"
+        class="gap-2 transition-opacity hover:opacity-80"
         onclick={() => (drawerOpen = false)}
       >
         <Logo size={20} />
         <span class="font-display text-sm font-semibold text-heading">PDFman</span>
-      </a>
-      <button
-        class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full
-          hover:bg-gray-100"
-        aria-label="Tutup menu"
-        onclick={() => (drawerOpen = false)}
-      >
-        <CloseOutline width={18} height={18} class="text-heading" />
-      </button>
-    </div>
+      </NavBrand>
+
+      {#snippet closeIcon()}
+        <CloseButton
+          name="Tutup menu"
+          class="m-0 cursor-pointer rounded-full text-heading hover:bg-gray-100"
+        />
+      {/snippet}
+    </Drawerhead>
 
     <nav class="flex flex-1 flex-col overflow-y-auto px-4 py-2">
       <button
@@ -116,7 +111,7 @@
         </button>
       </div>
     </nav>
-  </div>
+  </Drawer>
 {/if}
 
 <header>
