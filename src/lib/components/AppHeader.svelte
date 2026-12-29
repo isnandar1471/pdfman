@@ -64,7 +64,8 @@
             href={resolve(tool.href)}
             label={tool.title}
             spanClass=""
-            aClass="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-body hover:bg-surface hover:text-heading"
+            aClass="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-body
+              hover:bg-surface hover:text-heading"
             onclick={() => (drawerOpen = false)}
           >
             {#snippet icon()}
@@ -89,16 +90,14 @@
         href={resolve('/how-it-works')}
         label="Cara Kerja"
         spanClass=""
-        aClass="flex items-center px-2 py-3 text-sm font-semibold text-heading
-          hover:text-brand-500"
+        aClass="flex items-center px-2 py-3 text-sm font-semibold text-heading hover:text-brand-500"
         onclick={() => (drawerOpen = false)}
       />
       <SidebarItem
         href={resolve('/about')}
         label="Tentang"
         spanClass=""
-        aClass="flex items-center px-2 py-3 text-sm font-semibold text-heading
-          hover:text-brand-500"
+        aClass="flex items-center px-2 py-3 text-sm font-semibold text-heading hover:text-brand-500"
         onclick={() => (drawerOpen = false)}
       />
     </SidebarGroup>

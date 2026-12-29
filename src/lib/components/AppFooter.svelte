@@ -10,9 +10,10 @@
   } from 'flowbite-svelte';
   import { resolve } from '$app/paths';
   import Logo from './Logo.svelte';
+  import { tw } from '#lib/utils/tw.ts';
 
   const linkClasses: FooterLinkProps['classes'] = {
-    link: 'hover:text-brand-500 hover:no-underline'
+    link: tw('hover:text-brand-500 hover:no-underline')
   };
 </script>
 

@@ -12,7 +12,13 @@ const config = {
     'prettier-plugin-merge'
   ],
   overrides: [{ files: '*.svelte', options: { parser: 'svelte' } }],
-  tailwindStylesheet: './src/routes/layout.css'
+  tailwindStylesheet: './src/routes/layout.css',
+  // urutkan class
+  tailwindAttributes: ['/^.*Class$/', 'classes'],
+  tailwindFunctions: ['tw'],
+  // rapikan spasi dan pecah baris panjang
+  customAttributes: ['aClass', 'spanClass', 'classes'],
+  customFunctions: ['tw']
 };
 
 export default config;

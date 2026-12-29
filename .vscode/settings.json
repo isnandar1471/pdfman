@@ -5,5 +5,15 @@
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "[svelte]": {
     "editor.defaultFormatter": "svelte.svelte-vscode"
-  }
+  },
+  // Biarkan tetap ada, karena bisa berlaku saat code pdfman dibuka langsung di luar vscode workspace
+  "tailwindCSS.classAttributes": [
+    "class",
+    "className",
+    "ngClass",
+    "class:list",
+    "\\w+Class",
+    "classes"
+  ],
+  "tailwindCSS.classFunctions": ["tw"]
 }
