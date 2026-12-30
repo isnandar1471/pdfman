@@ -3,6 +3,7 @@ import path from 'node:path';
 import js from '@eslint/js';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
+import betterTailwindcss from 'eslint-plugin-better-tailwindcss';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
@@ -39,8 +40,6 @@ export default defineConfig(
     }
   },
   {
-    // Override or add rule settings here, such as:
-    // 'svelte/button-has-type': 'error'
     plugins: {
       'simple-import-sort': simpleImportSort
     },
@@ -51,6 +50,16 @@ export default defineConfig(
           groups: [['^\\u0000'], ['^node:'], ['^@?\\w'], ['^\\$'], ['^#', '^\\.']]
         }
       ]
+    }
+  },
+  {
+    files: ['**/*.svelte'],
+    plugins: { 'better-tailwindcss': betterTailwindcss },
+    settings: {
+      'better-tailwindcss': { entryPoint: 'src/routes/layout.css' }
+    },
+    rules: {
+      'better-tailwindcss/enforce-canonical-classes': 'warn'
     }
   }
 );
