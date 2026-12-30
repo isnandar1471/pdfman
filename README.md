@@ -73,7 +73,7 @@ npm run dev -- --open
 | `npm run check`       | Menjalankan `svelte-kit sync` dan type-checking dengan `svelte-check` |
 | `npm run check:watch` | Menjalankan `svelte-check` dalam mode watch                           |
 | `npm run lint`        | Memeriksa formatting (Prettier) dan linting (ESLint)                  |
-| `npm run format`      | Memformat seluruh file dengan Prettier                                |
+| `npm run format`      | Memformat seluruh file dengan ESLint & Prettier                       |
 
 ## Struktur Proyek
 
