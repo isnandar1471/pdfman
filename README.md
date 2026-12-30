@@ -4,7 +4,8 @@
 
 Aplikasi web pengolah PDF berbasis browser (_client-side_) yang gratis, tanpa akun, tanpa upload ke server, dan tetap bisa berjalan offline setelah halaman dimuat.
 
-Repositori: [github.com/isnandar1471/pdfman](https://github.com/isnandar1471/pdfman)
+- Repositori: [github.com/isnandar1471/pdfman](https://github.com/isnandar1471/pdfman)
+- Situs: [isnandar1471.github.io/pdfman](https://isnandar1471.github.io/pdfman/)
 
 ## Prinsip Privasi & Cara Kerja
 
@@ -40,6 +41,7 @@ Seluruh pemrosesan PDF dilakukan langsung di memori browser menggunakan [`pdf-li
 - **PDF Engine**: `pdf-lib`
 - **Ikon**: Flowbite Svelte Icons
 - **Tooling**: Vite, ESLint, Prettier, `svelte-check`
+- **Hosting**: GitHub Pages (`adapter-static`)
 
 ## Menjalankan Secara Lokal
 
@@ -74,6 +76,25 @@ npm run dev -- --open
 | `npm run check:watch` | Menjalankan `svelte-check` dalam mode watch                           |
 | `npm run lint`        | Memeriksa formatting (Prettier) dan linting (ESLint)                  |
 | `npm run format`      | Memformat seluruh file dengan ESLint & Prettier                       |
+
+## Deploy
+
+Situs di-deploy otomatis ke GitHub Pages lewat GitHub Actions
+([`deploy.yml`](.github/workflows/deploy.yml)) setiap ada push ke `main`.
+Deploy manual bisa dijalankan dari tab **Actions** → **Deploy to GitHub Pages** → **Run workflow**.
+
+Jika memakai fork, atur dulu **Settings → Pages → Source** ke **GitHub Actions**.
+
+Build memakai `adapter-static` dan hasilnya ada di folder `build/`.
+Base path diatur lewat environment variable `BASE_PATH`, yang diisi otomatis oleh workflow.
+Untuk mencobanya secara lokal (PowerShell):
+
+```powershell
+$env:BASE_PATH = '/pdfman'
+npm run build
+npm run preview
+Remove-Item Env:BASE_PATH
+```
 
 ## Struktur Proyek
 
