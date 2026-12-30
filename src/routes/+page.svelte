@@ -58,7 +58,7 @@
   </Badge>
 
   <!-- Headline -->
-  <Heading tag="h1" class="font-display text-[36px] leading-10.5 tracking-tight text-heading">
+  <Heading tag="h1" class="font-display text-[36px]/10.5 tracking-tight text-heading">
     Pahlawan untuk setiap
     <!-- "PDF-mu" berwarna brand -->
     <span class="text-brand-500">PDF-mu</span>
@@ -84,7 +84,7 @@
         shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-shadow hover:bg-white hover:shadow-md"
     >
       <!-- Icon badge -->
-      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-icon-bg">
+      <div class="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-icon-bg">
         <tool.icon size="md" class="text-brand-500" />
       </div>
 
@@ -115,7 +115,7 @@
     {#each ethics as point (point.title)}
       <div class="flex items-center gap-3.5">
         <!-- Icon bedge bulat -->
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-icon-bg">
+        <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-icon-bg">
           <point.icon size="md" class="text-brand-500" />
         </div>
         <div class="flex flex-col gap-0.5">

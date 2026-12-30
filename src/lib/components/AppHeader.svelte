@@ -123,14 +123,14 @@
     <div class="flex items-center gap-3">
       <ToolbarButton
         name="Ubah mode gelap"
-        class="m-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border
+        class="m-0 flex size-8 cursor-pointer items-center justify-center rounded-full border
           border-border p-0"
       >
         <MoonOutline width={18} height={18} class="text-heading" />
       </ToolbarButton>
       <ToolbarButton
         name="Buka menu"
-        class="m-0 flex h-8 w-8 cursor-pointer items-center justify-center p-0"
+        class="m-0 flex size-8 cursor-pointer items-center justify-center p-0"
         onclick={() => (drawerOpen = true)}
       >
         <BarsOutline width={24} height={24} class="text-heading" />

@@ -344,10 +344,7 @@
     <span class="mx-1.5">/</span>
     <span>{tool.title}</span>
   </nav>
-  <h1
-    class="font-display text-[30px] leading-9 font-bold tracking-tight text-heading md:text-5xl
-      md:leading-tight"
-  >
+  <h1 class="font-display text-[30px]/9 font-bold tracking-tight text-heading md:text-5xl/tight">
     {tool.title}
   </h1>
   <p class="mt-2 text-base text-body md:text-lg">{tool.desc}</p>
@@ -559,7 +556,7 @@
               >
                 <!-- Handle drag (desktop) -->
 
-                <DragHandleIcon class="hidden h-4 w-4 shrink-0 text-muted md:block" />
+                <DragHandleIcon class="hidden size-4 shrink-0 text-muted md:block" />
                 <span class="hidden w-3 shrink-0 text-sm text-body md:block">{i + 1}</span>
 
                 <span
@@ -597,7 +594,7 @@
                     aria-label="Naikkan {item.name}"
                     disabled={isLocked || i === 0}
                     onclick={() => moveItem(i, i - 1)}
-                    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border
+                    class="flex size-8 cursor-pointer items-center justify-center rounded-lg border
                       border-border text-heading transition-colors hover:bg-surface
                       disabled:cursor-not-allowed disabled:opacity-40"
                   >
@@ -608,7 +605,7 @@
                     aria-label="Turunkan {item.name}"
                     disabled={isLocked || i === items.length - 1}
                     onclick={() => moveItem(i, i + 1)}
-                    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border
+                    class="flex size-8 cursor-pointer items-center justify-center rounded-lg border
                       border-border text-heading transition-colors hover:bg-surface
                       disabled:cursor-not-allowed disabled:opacity-40"
                   >
@@ -621,7 +618,7 @@
                   aria-label="Hapus {item.name}"
                   disabled={isLocked}
                   onclick={() => removeItem(item.id)}
-                  class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg
+                  class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg
                     text-body transition-colors hover:bg-red-50 hover:text-red-600
                     disabled:cursor-not-allowed disabled:hover:bg-transparent
                     disabled:hover:text-body"
@@ -694,7 +691,7 @@
             </button>
 
             {#if isLocked}
-              <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#e0e7ff]">
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-primary-100">
                 <div
                   class="h-full rounded-full bg-brand-500 transition-[width] duration-200"
                   style="width: {progressPercent}%;"

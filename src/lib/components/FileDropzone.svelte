@@ -78,9 +78,9 @@
   class={[
     `flex min-h-75 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl
     border-2 p-5 text-center transition-colors`,
-    showDropState ? 'border-solid border-brand-500 bg-[#e0e7ff]' : 'border-dashed',
+    showDropState ? 'border-solid border-brand-500 bg-primary-100' : 'border-dashed',
     dragging && !showDropState && 'border-brand-500 bg-brand-100',
-    !dragging && 'border-[#a5b4fc] bg-[#eef2ff] hover:border-brand-500 hover:bg-brand-100'
+    !dragging && 'border-primary-300 bg-primary-50 hover:border-brand-500 hover:bg-brand-100'
   ]}
   onclick={() => input.click()}
   onkeydown={(event) => {
@@ -95,8 +95,8 @@
 >
   <div
     class={[
-      'flex h-13 w-13 items-center justify-center rounded-full',
-      showDropState ? 'bg-[#c7d2fe]' : 'bg-[#e0e7ff]'
+      'flex size-13 items-center justify-center rounded-full',
+      showDropState ? 'bg-primary-200' : 'bg-primary-100'
     ]}
   >
     {#if icon === 'upload'}

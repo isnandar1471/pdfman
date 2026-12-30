@@ -31,13 +31,13 @@
 
 <main class="mx-auto w-full max-w-md">
   <section class="flex flex-col items-center gap-3.5 px-5 pt-30 pb-35 text-center">
-    <p class="font-display text-[88px] leading-27.75 font-extrabold text-indigo-200">
+    <p class="font-display text-[88px]/27.75 font-extrabold text-indigo-200">
       {copy.code}
     </p>
-    <h1 class="font-display text-2xl leading-8 font-bold text-heading">
+    <h1 class="font-display text-2xl/8 font-bold text-heading">
       {copy.title}
     </h1>
-    <p class="text-base leading-6 text-body">
+    <p class="text-base/6 text-body">
       {copy.desc}
     </p>
 

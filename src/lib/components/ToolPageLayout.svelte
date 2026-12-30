@@ -39,10 +39,10 @@
     <span class="font-medium text-heading">{title}</span>
   </nav>
 
-  <h1 class="font-display text-[30px] leading-9 font-bold tracking-tight text-heading">
+  <h1 class="font-display text-[30px]/9 font-bold tracking-tight text-heading">
     {title}
   </h1>
-  <p class="mt-2 text-base leading-6 text-body">{description}</p>
+  <p class="mt-2 text-base/6 text-body">{description}</p>
 
   <div class="mt-5">
     <Stepper {steps} active={activeStep} />

@@ -19,38 +19,36 @@
   <!-- Hero -->
   <section class="flex flex-col items-center gap-3.5 bg-surface px-5 pt-12 pb-10 text-center">
     <span
-      class="inline-flex items-center gap-1.5 rounded-full border border-[#a5b4fc] bg-[#eef2ff] px-3
-        py-1.5 text-xs font-medium text-brand-500"
+      class="inline-flex items-center gap-1.5 rounded-full border border-primary-300 bg-primary-50
+        px-3 py-1.5 text-xs font-medium text-brand-500"
     >
       <ShieldCheckOutline width={12} height={12} />
       Privasi
     </span>
 
-    <h1 class="font-display text-[30px] leading-9 font-bold text-heading">
-      Rahasia kekuatan PDFman
-    </h1>
-    <p class="text-base leading-6 text-body">
+    <h1 class="font-display text-[30px]/9 font-bold text-heading">Rahasia kekuatan PDFman</h1>
+    <p class="text-base/6 text-body">
       File-mu tak pernah meninggalkan perangkatmu. Tanpa server, tanpa jejak.
     </p>
   </section>
 
   <!-- Alur 3 langkah -->
   <section class="flex flex-col gap-4 px-5 py-10">
-    <h2 class="font-display text-2xl leading-8 font-bold text-heading">Begini PDFman beraksi</h2>
+    <h2 class="font-display text-2xl/8 font-bold text-heading">Begini PDFman beraksi</h2>
 
     {#each steps as step, i (step.title)}
       <div class="flex items-start gap-3.5 rounded-xl border border-border p-4">
         <span
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500 text-sm
+          class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-500 text-sm
             font-semibold text-white"
         >
           {i + 1}
         </span>
         <div class="flex flex-col gap-1">
-          <h3 class="text-base leading-6 font-semibold text-heading">
+          <h3 class="text-base/6 font-semibold text-heading">
             {step.title}
           </h3>
-          <p class="text-sm leading-5 text-body">{step.desc}</p>
+          <p class="text-sm/5 text-body">{step.desc}</p>
         </div>
       </div>
     {/each}
@@ -58,9 +56,7 @@
 
   <!-- Perbandingan -->
   <section class="flex flex-col gap-3.5 bg-surface px-5 py-10">
-    <h2 class="font-display text-2xl leading-8 font-bold text-heading">
-      PDFman vs tool PDF online biasa
-    </h2>
+    <h2 class="font-display text-2xl/8 font-bold text-heading">PDFman vs tool PDF online biasa</h2>
 
     {#each comparisons as row (row.title)}
       <div class="flex flex-col gap-2 rounded-xl border border-border bg-white p-4">
@@ -83,13 +79,13 @@
 
   <!-- Poin keamanan -->
   <section class="flex flex-col gap-4 px-5 py-10">
-    <h2 class="font-display text-2xl leading-8 font-bold text-heading">Sumpah pahlawan PDFman</h2>
+    <h2 class="font-display text-2xl/8 font-bold text-heading">Sumpah pahlawan PDFman</h2>
 
     <div class="grid grid-cols-2 gap-3">
       {#each securityPoints as point (point.title)}
         <div class="flex flex-col gap-2.5 rounded-xl border border-border p-4">
           <span
-            class="flex h-8 w-8 items-center justify-center rounded-lg bg-icon-bg text-brand-500"
+            class="flex size-8 items-center justify-center rounded-lg bg-icon-bg text-brand-500"
           >
             <point.icon size="md" />
           </span>
@@ -101,15 +97,14 @@
 
   <!-- FAQ -->
   <section class="flex flex-col gap-3.5 bg-surface px-5 py-10">
-    <h2 class="font-display text-2xl leading-8 font-bold text-heading">Pertanyaan umum</h2>
+    <h2 class="font-display text-2xl/8 font-bold text-heading">Pertanyaan umum</h2>
     <FaqAccordion items={faqs} />
   </section>
 
   <!-- CTA -->
   <section class="flex flex-col gap-4 px-5 py-10">
     <h2
-      class="flex w-full items-center justify-center font-display text-2xl leading-8 font-bold
-        text-heading"
+      class="flex w-full items-center justify-center font-display text-2xl/8 font-bold text-heading"
     >
       Siap memanggil PDFman?
     </h2>

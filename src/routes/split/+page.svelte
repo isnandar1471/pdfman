@@ -442,7 +442,7 @@
               value={mode === 'range' ? rangeInput : pageInput}
               placeholder={mode === 'range' ? 'Contoh: 1-3, 4-6' : 'Contoh: 1-3, 5'}
               oninput={(e) => handlePageInputChange(e.currentTarget.value)}
-              class="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-3 text-base
+              class="mt-1.5 w-full rounded-lg border border-border bg-surface p-3 text-base
                 text-heading placeholder:text-muted focus:border-brand-500 focus:bg-white
                 focus:outline-none"
             />
@@ -521,7 +521,7 @@
                   {#if mode !== 'range'}
                     <span
                       class={[
-                        `absolute top-2.5 right-2.5 flex h-6.5 w-6.5 items-center justify-center
+                        `absolute top-2.5 right-2.5 flex size-6.5 items-center justify-center
                         rounded-full border-2 transition-colors`,
                         isSelected
                           ? 'border-brand-500 bg-brand-500 text-white'
@@ -569,13 +569,13 @@
         </button>
       {:else}
         <span
-          class="h-12 w-12 animate-spin rounded-full border-[5px] border-brand-500
+          class="size-12 animate-spin rounded-full border-[5px] border-brand-500
             border-t-transparent"
           aria-hidden="true"
         ></span>
         <p class="font-display text-xl font-bold text-heading">PDFman sedang beraksi&hellip;</p>
 
-        <div class="h-2.5 w-full overflow-hidden rounded bg-[#e0e7ff]">
+        <div class="h-2.5 w-full overflow-hidden rounded bg-primary-100">
           <div
             class="h-full rounded bg-brand-500 transition-[width] duration-200"
             style="width: {progressPercent}%;"
@@ -619,8 +619,8 @@
               id="split-output-filename"
               type="text"
               bind:value={singleFileName}
-              class="w-full rounded-lg border border-border bg-surface px-3 py-3 text-base
-                text-heading focus:border-brand-500 focus:outline-none"
+              class="w-full rounded-lg border border-border bg-surface p-3 text-base text-heading
+                focus:border-brand-500 focus:outline-none"
             />
           </div>
           <div class="flex items-center justify-between">

@@ -21,12 +21,12 @@
         <span
           class={[
             'h-1.5 w-full rounded-[3px] transition-colors',
-            i <= active ? 'bg-brand-500' : 'bg-[#e0e7ff]'
+            i <= active ? 'bg-brand-500' : 'bg-primary-100'
           ]}
         ></span>
         <span
           class={[
-            'text-center text-xs leading-4',
+            'text-center text-xs/4',
             i === active && 'font-semibold text-heading',
             i < active && 'text-slate-600',
             i > active && 'text-muted'

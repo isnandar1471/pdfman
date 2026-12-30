@@ -39,7 +39,7 @@
           class="w-auto shrink-0 flex-row items-center gap-2.5 rounded-xl border-border py-2.5
             pr-3.5 pl-2.5 shadow-none transition-shadow hover:bg-white hover:shadow-sm"
         >
-          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-icon-bg">
+          <div class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-icon-bg">
             <tool.icon width={16} height={16} class="text-brand-500" />
           </div>
 

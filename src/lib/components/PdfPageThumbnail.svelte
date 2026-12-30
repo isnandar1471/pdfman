@@ -49,7 +49,7 @@
   <div class="relative aspect-3/4 w-full overflow-hidden rounded-lg border border-border bg-white">
     <canvas
       bind:this={canvas}
-      class={['h-full w-full object-contain', status !== 'done' && 'opacity-0']}
+      class={['size-full object-contain', status !== 'done' && 'opacity-0']}
     ></canvas>
 
     {#if status === 'error'}
