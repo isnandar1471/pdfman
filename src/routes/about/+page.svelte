@@ -1,9 +1,10 @@
 <script>
+  import { CodeOutline } from 'flowbite-svelte-icons';
+
   import AppFooter from '#lib/components/AppFooter.svelte';
   import AppHeader from '#lib/components/AppHeader.svelte';
   import TechBadge from '#lib/components/TechBadge.svelte';
   import { creator, sourceUrl, stack } from '#lib/data/about.ts';
-  import { CodeOutline } from 'flowbite-svelte-icons';
 </script>
 
 <svelte:head>

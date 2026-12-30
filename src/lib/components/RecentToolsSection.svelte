@@ -1,9 +1,11 @@
 <script lang="ts">
   import { Card, Heading } from 'flowbite-svelte';
-  import { getRecentToolItem, type RecentToolItem } from '#lib/utils/recent-tools.ts';
-  import { resolve } from '$app/paths';
   import { ShieldCheckOutline } from 'flowbite-svelte-icons';
   import { onMount } from 'svelte';
+
+  import { resolve } from '$app/paths';
+
+  import { getRecentToolItem, type RecentToolItem } from '#lib/utils/recent-tools.ts';
 
   let recentTools = $state<RecentToolItem[]>([]);
 

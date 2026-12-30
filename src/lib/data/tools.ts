@@ -1,4 +1,3 @@
-import type { RouteId } from '$app/types';
 import {
   ExpandOutline,
   FileCirclePlusOutline,
@@ -7,6 +6,8 @@ import {
   ShareNodesOutline,
   TrashBinOutline
 } from 'flowbite-svelte-icons';
+
+import type { RouteId } from '$app/types';
 
 export type IconComponent = typeof ExpandOutline;
 

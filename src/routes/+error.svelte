@@ -1,7 +1,8 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
+
   import AppFooter from '#lib/components/AppFooter.svelte';
   import AppHeader from '#lib/components/AppHeader.svelte';
-  import { resolve } from '$app/paths';
   import type { ErrorProps } from './$types';
 
   let { error }: ErrorProps = $props();

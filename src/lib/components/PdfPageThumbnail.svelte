@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { PDFDocumentProxy } from 'pdfjs-dist';
+
   import { renderPageThumbnail } from '#lib/pdf/render.ts';
 
   interface Props {

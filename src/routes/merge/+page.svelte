@@ -1,12 +1,4 @@
 <script lang="ts">
-  import AppFooter from '#lib/components/AppFooter.svelte';
-  import AppHeader from '#lib/components/AppHeader.svelte';
-  import DragHandleIcon from '#lib/components/DragHandleIcon.svelte';
-  import FileDropzone from '#lib/components/FileDropzone.svelte';
-  import { getToolById } from '#lib/data/tools.ts';
-  import { mergePdfFiles, type PdfFileItem } from '#lib/pdf/merge.ts';
-  import { recordToolUsage } from '#lib/utils/recent-tools.ts';
-  import { resolve } from '$app/paths';
   import {
     ArrowDownOutline,
     ArrowUpOutline,
@@ -17,11 +9,21 @@
     TrashBinOutline
   } from 'flowbite-svelte-icons';
   import type { PDFDocumentProxy } from 'pdfjs-dist';
-  import { openPdfForPreview } from '#lib/pdf/render.ts';
   import { onDestroy, tick } from 'svelte';
+
+  import { resolve } from '$app/paths';
+
+  import AppFooter from '#lib/components/AppFooter.svelte';
+  import AppHeader from '#lib/components/AppHeader.svelte';
+  import DragHandleIcon from '#lib/components/DragHandleIcon.svelte';
+  import FileDropzone from '#lib/components/FileDropzone.svelte';
   import PdfPageThumbnail from '#lib/components/PdfPageThumbnail.svelte';
+  import { getToolById } from '#lib/data/tools.ts';
   import { downloadPdfBytes, readPdfPageCount } from '#lib/pdf/file.ts';
+  import { mergePdfFiles, type PdfFileItem } from '#lib/pdf/merge.ts';
+  import { openPdfForPreview } from '#lib/pdf/render.ts';
   import { formatFileSize } from '#lib/utils/format.ts';
+  import { recordToolUsage } from '#lib/utils/recent-tools.ts';
 
   type Phase = 'empty' | 'workspace' | 'processing' | 'done';
 

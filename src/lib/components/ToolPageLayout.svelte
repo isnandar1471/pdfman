@@ -1,10 +1,12 @@
 <script lang="ts">
   import { ShieldCheckOutline } from 'flowbite-svelte-icons';
+  import type { Snippet } from 'svelte';
+
+  import { resolve } from '$app/paths';
+
   import AppFooter from './AppFooter.svelte';
   import AppHeader from './AppHeader.svelte';
   import Stepper from './Stepper.svelte';
-  import { resolve } from '$app/paths';
-  import type { Snippet } from 'svelte';
 
   interface Props {
     title: string;

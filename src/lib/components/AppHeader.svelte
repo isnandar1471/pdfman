@@ -13,9 +13,11 @@
     ToolbarButton
   } from 'flowbite-svelte';
   import { BarsOutline, MoonOutline } from 'flowbite-svelte-icons';
-  import Logo from './Logo.svelte';
-  import { tools } from '#lib/data/tools.ts';
+
   import { resolve } from '$app/paths';
+
+  import { tools } from '#lib/data/tools.ts';
+  import Logo from './Logo.svelte';
 
   let drawerOpen = $state(false);
   let toolsExpanded = $state(true);

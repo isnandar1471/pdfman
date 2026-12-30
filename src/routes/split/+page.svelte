@@ -1,4 +1,14 @@
 <script lang="ts">
+  import {
+    CheckCircleSolid,
+    CheckOutline,
+    DownloadOutline,
+    ShieldCheckOutline
+  } from 'flowbite-svelte-icons';
+  import { tick } from 'svelte';
+
+  import { resolve } from '$app/paths';
+
   import FileDropzone from '#lib/components/FileDropzone.svelte';
   import ToolPageLayout from '#lib/components/ToolPageLayout.svelte';
   import { getToolById } from '#lib/data/tools.ts';
@@ -7,20 +17,12 @@
     formatPageSelection,
     parsePageRanges,
     parsePageSelection,
-    splitPdfFile,
     type SplitMode,
-    type SplitOutputFile
+    type SplitOutputFile,
+    splitPdfFile
   } from '#lib/pdf/split.ts';
   import { formatFileSize } from '#lib/utils/format.ts';
   import { recordToolUsage } from '#lib/utils/recent-tools.ts';
-  import { resolve } from '$app/paths';
-  import {
-    CheckCircleSolid,
-    CheckOutline,
-    DownloadOutline,
-    ShieldCheckOutline
-  } from 'flowbite-svelte-icons';
-  import { tick } from 'svelte';
 
   const tool = getToolById('split');
   const steps = ['Pilih file', 'Pilih halaman', 'Proses', 'Unduh'];

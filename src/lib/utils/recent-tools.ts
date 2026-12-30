@@ -1,5 +1,6 @@
-import { tools, type ToolId, type ToolMeta } from '#lib/data/tools.ts';
 import { browser } from '$app/env';
+
+import { type ToolId, type ToolMeta, tools } from '#lib/data/tools.ts';
 
 const STORAGE_KEY = 'pdfman:recent-tools';
 const MAX_RECENT_ITEMS = 6;

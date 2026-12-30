@@ -5,12 +5,14 @@
     FooterCopyright,
     FooterLink,
     FooterLinkGroup,
-    P,
-    type FooterLinkProps
+    type FooterLinkProps,
+    P
   } from 'flowbite-svelte';
+
   import { resolve } from '$app/paths';
-  import Logo from './Logo.svelte';
+
   import { tw } from '#lib/utils/tw.ts';
+  import Logo from './Logo.svelte';
 
   const linkClasses: FooterLinkProps['classes'] = {
     link: tw('hover:text-brand-500 hover:no-underline')

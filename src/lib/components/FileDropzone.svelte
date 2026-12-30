@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { formatFileSize } from '#lib/utils/format.ts';
   import { FileCirclePlusOutline, TrashBinOutline, UploadOutline } from 'flowbite-svelte-icons';
+
+  import { formatFileSize } from '#lib/utils/format.ts';
 
   interface Props {
     title?: string;

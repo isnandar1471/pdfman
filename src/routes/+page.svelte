@@ -1,18 +1,20 @@
 <script lang="ts">
-  import { Button, Card, Badge, Heading, P } from 'flowbite-svelte';
+  import { Badge, Button, Card, Heading, P } from 'flowbite-svelte';
   import {
     BanOutline,
-    UserRemoveOutline,
+    ChevronRightOutline,
     LinkBreakOutline,
     ShieldCheckOutline,
-    ChevronRightOutline
+    UserRemoveOutline
   } from 'flowbite-svelte-icons';
+
   import { resolve } from '$app/paths';
-  import Logo from '#lib/components/Logo.svelte';
-  import AppHeader from '#lib/components/AppHeader.svelte';
+
   import AppFooter from '#lib/components/AppFooter.svelte';
-  import { tools } from '#lib/data/tools.ts';
+  import AppHeader from '#lib/components/AppHeader.svelte';
+  import Logo from '#lib/components/Logo.svelte';
   import RecentToolsSection from '#lib/components/RecentToolsSection.svelte';
+  import { tools } from '#lib/data/tools.ts';
 
   const ethics = [
     {

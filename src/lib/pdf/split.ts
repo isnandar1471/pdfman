@@ -1,5 +1,6 @@
-import { raceAbort, throwIfAborted } from '#lib/utils/abort.ts';
 import { PDFDocument } from 'pdf-lib';
+
+import { raceAbort, throwIfAborted } from '#lib/utils/abort.ts';
 
 export type SplitMode = 'extract' | 'range' | 'per-page';
 
